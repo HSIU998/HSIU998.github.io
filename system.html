@@ -401,6 +401,16 @@ details.ledger td:first-child, details.ledger td:nth-child(2) { white-space: now
 details.ledger th, details.ledger td:nth-child(4), details.ledger td:nth-child(5) { white-space: nowrap; }
 details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
 .anim-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.fig-svg .rd-pre { fill: var(--steel); }
+.fig-svg .rd-distill { fill: color-mix(in srgb, var(--steel) 65%, var(--panel)); }
+.fig-svg .rd-assoc { fill: color-mix(in srgb, var(--steel) 40%, var(--panel)); }
+.fig-svg .rd-tools { fill: color-mix(in srgb, var(--steel) 22%, var(--panel)); }
+.fig-svg .rd-gen { fill: var(--lamp); }
+.fig-svg .rd-post { fill: var(--muted); }
+.fig-svg .rd-seg { stroke: var(--panel); stroke-width: 1; }
+.fig-svg .rd-frame { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.fig-svg .box.rd-genbox { stroke: var(--lamp); stroke-width: 2; }
+.fig-svg .rd-lead { stroke: var(--muted); stroke-width: 1; }
 @media print { .sitenav { display: none; } .fig-svg { min-width: 0; } figure.fig .figwrap { overflow: visible; } }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--panel); color: var(--ink); padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; z-index: 10; }
 .skip:focus { left: 8px; }
@@ -466,6 +476,55 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <li>AI 把四組修改各自在測試副本驗過，就準備上線。我問：有沒有放在一起整輪跑過？沒有。之後加一道閘：沒有合併整輪驗過，不准進主線。</li>
     </ol>
   </div>
+</section>
+<section class="main-sec" id="round">
+  <h2>一輪對話怎麼跑</h2>
+  <figure class="fig"><div class="figwrap"><svg class="fig-svg" viewBox="0 0 720 344" role="img" aria-labelledby="t-round d-round">
+<title id="t-round">一輪對話的流程與時間分配</title>
+<desc id="d-round">上面一列是一輪對話的流程：收到訊息、身分與情緒檢查、撈記憶與聯想、組提示詞、生成回覆、品質與一致性檢查、寫回記憶。中間一條是 2026-09-27 到 10-22 共 1,556 輪的中位數：總時間 19.3 秒（P10 12.4、P90 31.2），前置準備佔 56%，生成佔 15%，蒸餾、聯想、工具、收尾沒有單獨量中位數。下面一條是其中一輪 18.90 秒的實際分配：前置檢查 11.06 秒、記憶蒸餾 3.36 秒、聯想 1.58 秒、工具 1.22 秒、生成 1.63 秒、收尾 0.05 秒。</desc>
+<defs><marker id="ah-round" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="lane" x="10" y="18">一輪的流程</text>
+<rect class="box" x="10" y="28" width="88" height="52" rx="8"/><text class="lbl" x="54" y="59" text-anchor="middle">收到訊息</text>
+<rect class="box" x="112" y="28" width="88" height="52" rx="8"/><text class="lbl" x="156" y="50" text-anchor="middle">身分與</text><text class="lbl" x="156" y="68" text-anchor="middle">情緒檢查</text>
+<rect class="box" x="214" y="28" width="88" height="52" rx="8"/><text class="lbl" x="258" y="50" text-anchor="middle">撈記憶、</text><text class="lbl" x="258" y="68" text-anchor="middle">聯想</text>
+<rect class="box" x="316" y="28" width="88" height="52" rx="8"/><text class="lbl" x="360" y="59" text-anchor="middle">組提示詞</text>
+<rect class="box rd-genbox" x="418" y="28" width="88" height="52" rx="8"/><text class="lbl" x="462" y="59" text-anchor="middle">生成回覆</text>
+<rect class="box" x="520" y="28" width="88" height="52" rx="8"/><text class="lbl" x="564" y="50" text-anchor="middle">品質與</text><text class="lbl" x="564" y="68" text-anchor="middle">一致性檢查</text>
+<rect class="box" x="622" y="28" width="88" height="52" rx="8"/><text class="lbl" x="666" y="59" text-anchor="middle">寫回記憶</text>
+<line class="flow" x1="99" y1="54" x2="110" y2="54" marker-end="url(#ah-round)"/>
+<line class="flow" x1="201" y1="54" x2="212" y2="54" marker-end="url(#ah-round)"/>
+<line class="flow" x1="303" y1="54" x2="314" y2="54" marker-end="url(#ah-round)"/>
+<line class="flow" x1="405" y1="54" x2="416" y2="54" marker-end="url(#ah-round)"/>
+<line class="flow" x1="507" y1="54" x2="518" y2="54" marker-end="url(#ah-round)"/>
+<line class="flow" x1="609" y1="54" x2="620" y2="54" marker-end="url(#ah-round)"/>
+<text class="lane" x="10" y="118">全部 1,556 輪的中位數</text>
+<text class="small" x="710" y="118" text-anchor="end">總時間 <tspan class="numt">19.3</tspan> 秒（P10 12.4、P90 31.2）</text>
+<rect class="rd-pre rd-seg" x="10" y="128" width="392" height="26"/>
+<rect class="rd-gen rd-seg" x="402" y="128" width="105" height="26"/>
+<rect class="c-none" x="507.5" y="128.5" width="202" height="25"/>
+<rect class="rd-frame" x="10" y="128" width="700" height="26"/>
+<text class="lbl" x="206" y="174" text-anchor="middle">前置準備 <tspan class="numt">56%</tspan></text>
+<text class="lbl" x="454.5" y="174" text-anchor="middle">生成 <tspan class="numt">15%</tspan></text>
+<text class="lbl" x="608.5" y="174" text-anchor="middle">蒸餾／聯想／工具／收尾</text>
+<text class="small" x="608.5" y="191" text-anchor="middle">沒有單獨量</text>
+<text class="small" x="10" y="212">兩個佔比各自取 1,556 輪的中位數，不是同一輪拆出來的；這條只看比例，不看先後。</text>
+<text class="lane" x="10" y="244">其中一輪的實際分配</text>
+<text class="small" x="710" y="244" text-anchor="end">總計 <tspan class="numt">18.90</tspan> 秒</text>
+<rect class="rd-pre rd-seg" x="10" y="254" width="409.6" height="26"/>
+<rect class="rd-distill rd-seg" x="419.6" y="254" width="124.4" height="26"/>
+<rect class="rd-assoc rd-seg" x="544" y="254" width="58.5" height="26"/>
+<rect class="rd-tools rd-seg" x="602.5" y="254" width="45.2" height="26"/>
+<rect class="rd-gen rd-seg" x="647.7" y="254" width="60.4" height="26"/>
+<rect class="rd-post" x="708.1" y="254" width="1.9" height="26"/>
+<rect class="rd-frame" x="10" y="254" width="700" height="26"/>
+<text class="lbl" x="214.8" y="298" text-anchor="middle">前置檢查</text><text class="small numt" x="214.8" y="314" text-anchor="middle">11.06s</text>
+<text class="lbl" x="481.8" y="298" text-anchor="middle">記憶蒸餾</text><text class="small numt" x="481.8" y="314" text-anchor="middle">3.36s</text>
+<text class="lbl" x="573.3" y="298" text-anchor="middle">聯想</text><text class="small numt" x="573.3" y="314" text-anchor="middle">1.58s</text>
+<text class="lbl" x="625.1" y="298" text-anchor="middle">工具</text><text class="small numt" x="625.1" y="314" text-anchor="middle">1.22s</text>
+<text class="lbl" x="677.9" y="298" text-anchor="middle">生成</text><text class="small numt" x="677.9" y="314" text-anchor="middle">1.63s</text>
+<line class="rd-lead" x1="709" y1="281" x2="709" y2="322"/>
+<text class="lbl" x="710" y="338" text-anchor="end">收尾 <tspan class="small numt">0.05s</tspan></text>
+</svg></div><figcaption>一輪對話的流程與時間分配。資料：每一輪結束時系統會印一行計時（前置／蒸餾／聯想／工具／生成／收尾／總計），2026-09-27～10-22 留下來的 1,556 行全部算過；中間那條是中位數，下面那條是其中一輪（18.90 秒）。計時段名照計時行原樣，這頁沒有對照每一段涵蓋上面哪幾個流程步驟，所以兩列之間不畫連線。慢的不是生成，是生成之前的準備。細節見附錄 1、附錄 6 D。</figcaption></figure>
 </section>
 <section class="main-sec" id="can">
   <h2>我能負責什麼</h2>
