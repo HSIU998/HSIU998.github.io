@@ -1215,7 +1215,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
         </div>
       </details>
 
-      <details>
+      <details id="error-seeding">
         <summary><span class="no">F</span><span class="t">怎麼知道審查本身可不可靠<small>故意埋錯，看審查抓不抓得到</small></span><span class="chev">›</span></summary>
         <div class="body">
           <p>用本機模型做盲審之前，先在程式碼裡故意埋錯（內部叫「金絲雀」；業界的做法叫 error seeding／mutation testing），看它抓不抓得到，也看它會不會把對的判成錯的。方法是現成的，我們的用法是拿它來決定「AI 審查員的話能不能信」。</p>
@@ -1529,6 +1529,20 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
   detailPanels.forEach(function (d) { d.addEventListener('toggle', syncLabel); });
   syncLabel();
   }
+
+  // a link from another page to a section inside closed panels opens them and scrolls there
+  function openHash() {
+    var id = location.hash.slice(1), t = id && document.getElementById(id);
+    if (!t) return;
+    for (var n = t; n; n = n.parentElement) { if (n.tagName === 'DETAILS') n.open = true; }
+    t.scrollIntoView();
+    var nav = document.querySelector('.sitenav');
+    window.scrollBy(0, -((nav ? nav.offsetHeight : 0) + 12));  // keep the heading clear of the sticky nav
+  }
+  openHash();
+  // the browser's own jump to the anchor happens after this script; redo ours once the page has loaded
+  window.addEventListener('load', function () { setTimeout(openHash, 0); });
+  window.addEventListener('hashchange', openHash);
 
   // printing opens every panel, then puts back what the viewer had
   var beforePrint = null;

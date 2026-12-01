@@ -363,8 +363,20 @@ a.pdf { font-weight: 700; }
 .pagehead { display: flex; flex-direction: column; gap: 8px; }
 .pagehead h1 { font-size: 30px; }
 .pagehead .lead { color: var(--muted); }
-.cards4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 600px) { .cards4 { grid-template-columns: 1fr; } }
+.cards4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card4.main { grid-column: 1 / -1; border-left: 3px solid var(--steel); }
+.card4.main h2 { font-size: 21px; }
+.card4.main p { color: var(--ink); }
+.card4:not(.main) h2 { font-size: 17px; }
+.card4:not(.main) p { font-size: 14px; }
+@media (max-width: 700px) { .cards4 { grid-template-columns: 1fr; } }
+.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .proof { grid-template-columns: 1fr; } }
+.pf { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--steel); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); min-width: 0; }
+.pf:hover { border-color: var(--steel); }
+.pf b { font-size: 24px; color: var(--steel); font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.pf span { font-size: 14px; color: var(--muted); }
+.pf .go { color: var(--steel); font-weight: 700; margin-top: auto; }
 .card4 { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); }
 .card4:hover { border-color: var(--steel); }
 .card4 h2 { font-size: 19px; }
@@ -420,8 +432,9 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
     <div>
       <div class="label">Portfolio</div>
       <h1>鄭孟修</h1>
-      <p class="valueline">我把設備現場「先收數據再下判斷、燈號正常也往下查」的做法，用在 AI 系統的部署、驗收和上線決定上。</p>
-      <p class="summary oneliner">2024 年底到現在，帶著 AI 從零做出一套本地 AI 系統並維運至今：<b>9 個獨立運作的 agent 服務</b>（各自的記憶與狀態分開存，不是同一個模型換人設）、雲端＋本機模型，換過 3 代模型，記憶和身分都還在。程式由 AI 撰寫；我負責的是要做什麼、先做什麼、怎樣才算做好、什麼時候可以上線（<a href="system.html#ai-errors">我怎麼抓 AI 的錯</a>）。之前在半導體與自動化設備現場約 4 年，做過設備保養、除錯與客戶支援。</p>
+      <p class="role">AI 應用：LLM 系統的評估與可靠性</p>
+      <p class="valueline">替一套每天在用、記憶放在本地的 LLM 多代理系統定規格、設評估、做上線把關：檢索用考卷量、延遲逐段剖析、AI 審查員先埋錯再決定信不信。</p>
+      <p class="summary oneliner">2024 年底起，帶著 AI 從零做出這套系統並維運至今：<b>9 個獨立運作的 agent 服務</b>（各自的記憶與狀態分開存，不是同一個模型換人設）、雲端＋本機模型，換過 3 代模型，記憶和身分都還在。程式由 AI 撰寫；要做什麼、怎樣才算做好、什麼時候可以上線，由我決定（<a href="system.html#ai-errors">我怎麼抓 AI 的錯</a>）。先收數據再下判斷的習慣，來自之前約 4 年的半導體與自動化設備現場（設備保養、除錯、客戶支援）。</p>
     </div>
     <dl>
       <dt>系統狀態</dt><dd><span class="pill ok">每天在用</span> 持續開發中</dd>
@@ -431,8 +444,13 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <dt>地區</dt><dd>台中</dd>
       <dt>聯絡</dt><dd><a href="mailto:au4a83186@gmail.com">au4a83186@gmail.com</a><br><a class="pdf" href="resume-ai.pdf">下載一頁履歷（PDF）</a><br><a href="https://github.com/HSIU998/agent-core-skeleton">GitHub：系統骨架程式碼</a></dd>
     </dl>
-  </header></div>
-<div class="cards4"><a class="card4" href="system.html"><h2>本地 AI 系統</h2><p>帶著 AI 從零做出並維運至今的本地多代理系統：記憶和身分放在本地，模型可以換。程式由 AI 撰寫，規格、驗收與上線決定由我負責。</p><span class="go">看 AI 系統 →</span></a><a class="card4" href="animation.html"><h2>AI 動畫《AI病理》</h2><p>AI 科普動畫：角色演出用 Minimax H3 一鏡接一鏡生成，定規則讓接力生成的畫面不走樣。</p><span class="go">看 AI 動畫 →</span></a><a class="card4" href="worldsim.html"><h2>世界樹</h2><p>世界模擬引擎：從一顆種子開始，只定規則、不寫劇本，讓世界自己長出來；目的是讓因果的資料是真的。</p><span class="go">看世界樹 →</span></a><a class="card4" href="fae.html"><h2>設備／FAE</h2><p>半導體與自動化設備現場：擴散爐管、晶圓研磨、CMP、AMR／STK、機械手臂教點。習慣先收數據再下判斷。</p><span class="go">看設備／FAE →</span></a></div>
+  </header>
+  <div class="proof" aria-label="量過的三件事">
+    <a class="pf" href="system.html#a-summary"><b class="num">19.3 秒</b><span>一輪延遲中位數。2026-09-27～10-22 的 1,556 輪逐段算過：生成只佔 15%，前置準備佔 56%，慢在生成之前的準備。</span><span class="go">看量法 →</span></a>
+    <a class="pf" href="system.html#error-seeding"><b class="num">埋 8 抓 6</b><span>用 AI 審查程式碼之前，先在程式碼故意埋錯考它；第二份 4／4 全抓、對的沒有誤判，才決定它的話能不能信。</span><span class="go">看做法 →</span></a>
+    <a class="pf" href="https://github.com/HSIU998/agent-core-skeleton"><b class="num">55 個測試</b><span>公開的骨架程式：主要做法附「拿掉會怎麼壞」的反例，GitHub Actions 在 Python 3.10／3.12 自動跑。</span><span class="go">看程式碼 →</span></a>
+  </div></div>
+<div class="cards4"><a class="card4 main" href="system.html"><h2>本地 AI 系統</h2><p>記憶和身分放在本地、模型可以換的多代理系統。最近一次：照一份雲端生成式 AI 開發認證的 20 個任務逐項健檢，第一項修正已上線：雲端卡住時的斷路器，試探逾時 75 秒是從正式環境 17 天、4,489 次成功回覆的延遲推出來的；正式環境還沒遇過雲端斷線，觀察期。</p><span class="go">看 AI 系統 →</span></a><a class="card4" href="fae.html"><h2>設備／FAE</h2><p>半導體與自動化設備現場：擴散爐管、晶圓研磨、CMP、AMR／STK、機械手臂教點。習慣先收數據再下判斷。</p><span class="go">看設備／FAE →</span></a><a class="card4" href="animation.html"><h2>AI 動畫《AI病理》</h2><p>AI 科普動畫：角色演出用 Minimax H3 一鏡接一鏡生成，定規則讓接力生成的畫面不走樣。</p><span class="go">看 AI 動畫 →</span></a><a class="card4" href="worldsim.html"><h2>世界樹</h2><p>世界模擬引擎：從一顆種子開始，只定規則、不寫劇本，讓世界自己長出來；目的是讓因果的資料是真的。</p><span class="go">看世界樹 →</span></a></div>
 <section class="recent" aria-labelledby="recent-h"><div class="recent-head"><h2 id="recent-h">最近的開發紀錄</h2><a href="devlog.html">看全部 22 週、335 條 →</a></div><ul><li><span class="when">12/1</span><span>一個 agent 回覆卡在同一個樣子，從放進眼前的方式改（上線）</span></li><li><span class="when">11/30</span><span>agent 聽短話時「接上一句一起讀」會多讀出情緒，改成接起來只會比單讀少（上線）</span></li><li><span class="when">11/30</span><span>世界模擬一處浮點誤差讓帳本中斷，修掉了；地基的五項修正合在一起跑過一輪</span></li></ul><p class="caption">正式更新照編號算（第 1～14 次）；另有 3 次不編號的補做，所以系統頁寫的是 17 份還原快照。</p></section>
 <figure class="fig"><div class="figwrap"><svg class="fig-svg" viewBox="0 0 720 250" role="img" aria-labelledby="t1 d1">
 <title id="t1">經歷時間軸 2019–2026</title>
