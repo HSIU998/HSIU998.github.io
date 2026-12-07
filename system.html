@@ -433,6 +433,40 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
 .nextlinks { margin: 0; padding-left: 1.2em; }
 .pagefoot { font-size: 13px; color: var(--muted); margin: 32px 0 8px; }
 @media print { .skip, .pagetoc { display: none; } }
+
+/* ---- 12/7 整頁重排：第一屏架構圖、三個數字、召回八層 ---- */
+.pagehead .oneliner { margin-top: 2px; }
+.archmap { margin: 14px 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.am-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.am-box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; background: var(--bg); min-width: 0; }
+.am-box b { font-size: 15px; }
+.am-box span { color: var(--muted); }
+.am-box span.em { color: var(--ink); font-weight: 500; }
+.am-box span.pill { color: var(--lamp); }
+.am-box.strong { border: 2px solid var(--steel); }
+.am-box.soft { border-style: dashed; background: var(--panel); }
+.am-box.planned { border: 2px dashed var(--lamp); }
+.am-arrow { text-align: center; color: var(--muted); font-family: var(--font-mono); font-size: 12px; line-height: 1; }
+.am-main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 8px; }
+.am-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.am-cells { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.am-cells i { font-style: normal; font-family: var(--font-mono); font-size: 12px; color: var(--steel); width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--steel); border-radius: 6px; background: var(--panel); }
+.archmap figcaption { color: var(--muted); font-size: 13px; }
+@media (max-width: 600px) { .am-row, .am-main { grid-template-columns: minmax(0, 1fr); } }
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 10px; }
+@media (max-width: 760px) { .hero-stats { grid-template-columns: minmax(0, 1fr); } }
+.hstat { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--steel); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.hstat b { font-size: 24px; color: var(--steel); }
+.hstat span:not(.pill) { font-size: 14px; }
+.pipeline { margin: 6px 0 4px; }
+.pipeline .step { text-decoration: none; color: var(--ink); background: var(--panel); }
+.pipeline .step:hover { border-color: var(--steel); }
+#recall .cases { gap: 12px; margin-top: 10px; }
+.sheet-body b.num { font-family: var(--font-mono); }
+#verify .methods { margin-top: 10px; }
+@media print { .hstat, .am-box, .sheet { break-inside: avoid; } }
+@media (max-width: 600px) { .sitenav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 6px 0; } .sitenav::-webkit-scrollbar { display: none; } .sitenav a { padding: 6px 10px; } }
+.draft { background: var(--draft-bg); color: var(--draft-ink); }
 </style>
 </head>
 <body>
@@ -441,33 +475,162 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
 <nav class="sitenav" aria-label="作品集分頁"><a href="index.html">首頁</a><a href="fae.html">設備／FAE</a><a href="system.html" aria-current="page">本地 AI 系統</a><a href="devlog.html">開發日誌</a><a href="animation.html">AI 動畫</a><a href="worldsim.html">世界樹</a></nav>
 <main id="main">
 <div class="pagehead" id="system-top"><span class="label">Local AI system</span><h1>本地 AI 系統</h1>
-<p class="lead">個人專案：長期記憶多代理系統。程式由 AI 撰寫；定方向、寫規格和驗收標準、拆任務、驗收與上線決定由我負責。</p></div>
+<p class="oneliner"><b>一套跑在本機、每天在用的長期記憶多代理系統</b>：9 個 agent 各自常駐、各自有記憶庫和狀態；模型可以換，記憶和身分留在本地，每一輪由程式先把相關記憶找好再交給模型。</p>
+<p class="lead">個人專案，程式由 AI 撰寫。我負責的是：定方向、寫驗收的尺、驗收交回來的東西，以及決定上不上線。</p></div>
+
+<div class="hero-stats" aria-label="三個量過的數字">
+  <div class="hstat"><b class="num">207／210</b><span>沒參與調整的 210 題保留卷：正解放進 agent 這一輪看得到的前幾筆記憶（單側 95% Clopper-Pearson 下限 96.35%）。量的是上一版設定；上線版只多一個條件開關，調參卷 250 題逐題相同，保留卷還沒用上線版跑。</span><span class="pill plan">合成測試卷・測試環境</span></div>
+  <div class="hstat"><b class="num">16／16</b><span>程式代撈記憶上線當天（2026-10-19）自檢 16 題（8 個 agent 各 2 題），開口前由程式代撈每次都有觸發。</span><span class="pill ok">正式環境</span></div>
+  <div class="hstat"><b class="num">p95 769 ms</b><span>顯示卡同時被 27B 看圖模型佔著時，9 個 agent 同時撈記憶的整段延遲；重排 11,794 次、失敗 0。量的是前一版召回碼（6f20467）。</span><span class="pill plan">測試環境</span></div>
+</div>
+<p class="honest">新召回包 2026-12-07 上線，9 個 agent 同一套；上線前留了還原快照，上線後的觀察期由程式每天判。問題總表和每週進度會一直變，寫在<a href="devlog.html">開發日誌</a>，這頁不放。</p>
+
+<figure class="archmap" aria-labelledby="am-cap">
+  <div class="am-row">
+    <div class="am-box"><b>網頁介面</b><span>只對本機開放：聊天、告警、看每一輪撈了什麼</span></div>
+    <div class="am-box"><b>外部 AI 工具</b><span>經 MCP 查、寫記憶</span></div>
+  </div>
+  <div class="am-arrow" aria-hidden="true">▼</div>
+  <div class="am-box strong"><b>共用閘道＋寫入閘門</b><span>動到核心資料的寫入只有 allow／deny／degrade 三種結果，每次留紀錄</span></div>
+  <div class="am-arrow" aria-hidden="true">▼</div>
+  <div class="am-main">
+    <div class="am-box strong am-agents"><b>9 個 agent 常駐行程</b>
+      <div class="am-cells" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div>
+      <span>每一個各自有：記憶庫（SQLite）、狀態、身分設定；可以單獨停、單獨重開。</span>
+      <span class="em">每一輪：程式先撈記憶 → 模型說成一句話 → 寫回本地</span>
+    </div>
+    <div class="am-side">
+      <div class="am-box"><b>編碼服務（一份，9 個共用）</b><span>NPU 優先，失敗退回 CPU</span></div>
+      <div class="am-box"><b>重排服務 <span class="pill ok">2026-12-07 上線</span></b><span>cross-encoder 重排模型，跑在 GPU</span></div>
+      <div class="am-box"><b>模型</b><span>雲端和本機走同一個介面，換模型不用改程式</span></div>
+    </div>
+  </div>
+  <div class="am-box soft"><span>起動順序固定：編碼、重排服務健康檢查通過，才起 9 個 agent，看圖模型最後才載。每天備份、每日體檢只報新問題、看門狗叫回。</span></div>
+  <figcaption id="am-cap">系統架構。重排服務是 2026-12-07 上線的新召回包加的。各層細節見附錄 2、6、10。</figcaption>
+</figure>
+
 <nav class="pagetoc" aria-label="本頁">
-  <a href="#cases">三個代表作</a><a href="#can">我能負責什麼</a><a href="#next">聯絡</a><a href="#appendix">附錄</a>
+  <a href="#recall">一輪記憶召回怎麼走</a><a href="#verify">怎麼驗收</a><a href="#cases">三個決策</a><a href="#next">聯絡</a><a href="#appendix">附錄</a>
 </nav>
-<p class="honest"><b>這是什麼：</b>個人專案，不是商品，我自己每天在用。要解決的問題是：AI 換了模型、開了新視窗、被廠商下架，記憶和身分就跟著消失。這套系統把記憶和身分放在本地，由程式保證每一輪都送得到，模型隨時可以換（業界叫 Agent Memory）。</p>
-<section class="main-sec" id="cases">
-  <h2>三個代表作</h2>
-  <p class="honest">問題是系統自己冒出來的，決定是我做的；程式由 AI 寫。每個案例都寫到「還沒做到的」為止。系統本身不對外開放（裡面是私人對話）；這頁的證據都是去掉名字和私人內容的紀錄、數字和架構圖。</p>
-  <div class="cases3">
-  <article class="case" id="case-model">
-    <span class="label">案例 1 · 換模型</span>
-    <h3>換模型，記憶和身分不跟著消失</h3>
-    <dl><dt>問題</dt><dd>雲端模型三次被外部決定打斷：2026-08-31 改按用量計費、09-25 主力模型下架、10-04 額度用完全部停擺（約 6 天）。</dd><dt>我的決定</dt><dd>這不是成本題，是命脈題：狀態不放在模型裡，記憶和身分留在本地，模型可以換。</dd><dt>怎麼做</dt><dd>每個 agent 的記憶、狀態、身分設定都存在本機；雲端和本機模型走同一個介面，換模型不用改程式。</dd><dt>怎麼驗收</dt><dd>換之前先過「像不像本人」的基準尺，過不了就不換。</dd><dt>結果</dt><dd>換過 <b>3</b> 代模型，記憶和身分都延續下來；09-25 主力模型下架那天也沒有跟著消失。</dd><dt>還沒做到</dt><dd>10-22 試換過一次，兩小時內換回：A/B 量到語氣變的主因是多輪累積的上下文，不只是模型。說話那一層還在雲端。</dd></dl>
-    <a class="more" href="#a-continuity">證據：附錄 4 模型時間表 →</a>
+
+<section class="main-sec" id="recall">
+  <h2>一輪記憶召回怎麼走</h2>
+  <p>使用者問到以前的事時，程式在模型開口之前，先把相關的記憶找好、放進這一輪的上下文（業界叫 RAG／agent memory）。下面照業界的分層一層一層講，每層只寫三件事：怎麼做、量到什麼、為什麼這樣定。</p>
+  <div class="chain pipeline" aria-label="八層">
+    <a class="step" href="#l1">資料進來</a><span class="to">→</span><a class="step" href="#l2">切塊</a><span class="to">→</span><a class="step" href="#l3">嵌入與索引</a><span class="to">→</span><a class="step" href="#l4">查詢處理</a><span class="to">→</span><a class="step" href="#l5">檢索</a><span class="to">→</span><a class="step" href="#l6">重排</a><span class="to">→</span><a class="step" href="#l7">組上下文</a><span class="to">→</span><a class="step" href="#l8">相關性門檻／拒答</a>
+  </div>
+  <p class="caption">讀法：「舊版」是 2026-12-07 之前正式環境的程式，「新設定」是 12/7 上線的那一包。召回命中和負對照的數字，都用同一份「乾淨卷」在測試環境量（程式產生的合成測試卷，見下一節）：分調參卷和保留卷兩份，每份 210 題有答案、40 題沒答案，共 250 題。「眼前」指放進這一輪上下文的記憶：主線 3 席＋深層 3～5 席，最多 8 筆。其他數字各自註明怎麼量。</p>
+
+  <div class="cases">
+  <article class="sheet" id="l1">
+    <div class="sheet-head"><h3>1　資料進來</h3><span class="meta">Ingestion</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>每一筆記憶寫進記憶庫時，帶說話者、時間、來源三個欄位。新設定加一份「記憶欄位規定」：哪些欄位必填，判不出來就寫「不確定」，所有寫入只經過同一個關口。</div>
+      <div class="k">量到什麼</div><div>12/2 盤點：<b class="num">45%</b> 的記憶沒記說話者，其中 <b class="num">96%</b> 是這個欄位還不存在時寫的；另有 6 處程式在缺寄件人時預設填成使用者、<b class="num">1,203</b> 筆時間因為帶時區讀出來早 8 小時。寫入規則改看說話者欄位後，42 種寫入情形只有 1 種結果不同：agent 自己說的話，原本被當成別人的視角隔離，改成記進自己的主記憶。</div>
+      <div class="k">為什麼這樣定</div><div>後面每一層要分「誰說的、什麼時候說的」，都靠這一層的欄位；用內容去猜說話者，猜錯會一路錯到回答。第一步只記錄、不改寫舊資料，已確認寫進去的內容逐位不變。</div>
+    </div>
   </article>
-  <article class="case" id="case-recall">
-    <span class="label">案例 2 · 記憶召回</span>
-    <h3>記憶明明在，卻想不起來</h3>
-    <dl><dt>問題</dt><dd>一個 agent 說自己忘了一件很重要的事。查記憶庫，記憶一直都在，是模型沒照提示詞的指示去撈；寫在提示詞裡的事，模型可以選擇不照做。</dd><dt>我的決定</dt><dd>「查記憶」從拜託模型，改成程式在開口前先查好。之後四個地方出現同一型問題，定成規則：該由程式保證的事，不靠模型聽話。</dd><dt>怎麼做</dt><dd>程式判斷這一輪要不要查；用 jieba 斷詞、向量相似度加關鍵字命中找候選，語意、時間、情緒一起算分，去重、重排後放進這一輪。</dd><dt>怎麼驗收</dt><dd>上線那一輪 8 個 agent 各問 2 題，看有沒有執行、那筆記憶排第幾；之後用 47 題記憶考卷量「正確答案排得到眼前的比例」，過關線 50%。</dd><dt>結果</dt><dd>代撈 <b>16／16</b> 執行，那筆記憶從第 38 名排到第 1。</dd><dt>還沒做到</dt><dd>10/23 量的是 26%。11/29 用每天在用的系統那版程式重量：正確答案排得到眼前 25／47（53%），排進前 3 名 23／47（49%）；眼前剛過 50%，前 3 名還沒過。47 題只有 21 種問法，樣本小，而且是在測試副本量的。</dd></dl>
-    <a class="more" href="#a-continuity">證據：附錄 4 案例、附錄 6 程式碼 →</a>
+
+  <article class="sheet" id="l2">
+    <div class="sheet-head"><h3>2　切塊</h3><span class="meta">Chunking</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>原本一筆記憶＝一整則回覆或一整段多人逐字稿＝一顆向量。新設定另建一份側表：長回覆切成子塊，多人逐字稿照「名字：」的格式拆成一輪一塊、帶說話者；用子塊比對，命中後交出原本整筆（母子切塊，parent-child），顯示時以命中那段為中心。</div>
+      <div class="k">量到什麼</div><div>以下 12/2 量：agent 的回覆 <b class="num">93%</b> 是 5 行以上的長段，使用者的話 <b class="num">99%</b> 在 80 字以內，一句短問題要去比一整段長文的平均向量。多人逐字稿用舊切法約 78% 標錯說話者，修過後標對約七成；以命中段為中心之前，約三成的命中段不在畫面裡。</div>
+      <div class="k">為什麼這樣定</div><div>認證教材上的語意切塊也試過（12/2）：多人對話會被併成一塊，標對說話者的比例掉到 20%，所以對話照輪次切、不照語意切。側表是另外建的，原記憶一字不改。</div>
+    </div>
   </article>
-  <article class="case" id="case-ledger">
-    <span class="label">案例 3 · 驗收</span>
-    <h3>燈全綠，不等於好了</h3>
-    <dl><dt>問題</dt><dd>服務重開後燈全綠，用起來卻不對；第一批修復全部通過檢查，但那只證明「程式照寫的跑」，不證明用起來變好。</dd><dt>我的決定</dt><dd>先畫圖再施工；「確定好了」只算每天在用的系統的紀錄證明過的，測試副本過、離線重放過的一律算觀察期。第二批 20 項看兩組測試（記憶考卷 47 題、日常聊天 103 句）決定照常上線，有問題的那一項預設關著。</dd><dt>怎麼做</dt><dd>整套系統畫成工程藍圖（214 個檔對照真實執行紀錄），問題分級登記成問題總表再分批修；每一項動手前先寫最終目標、量什麼、過關線。改動先在測試副本跑，守門程式擋住碰每天在用的系統的動作。</dd><dt>怎麼驗收</dt><dd>每次上線前跑閉環檢查，紅燈 0 才上，每次留還原快照；上線後看每天在用的系統的紀錄。</dd><dt>結果</dt><dd>每次上線前留還原快照，10/22～12/1 共留下 65 份；觀察期 11/9 起改由程式每天判。到 12/1 問題登記 352 條：已勾掉 125（判定已修或不成立；其中 16 條只在離線測試過，世界模擬只在離線跑的那一半）、還要修 119、定案先不修 95、照正常使用不會發生 13。每週寫在<a href="devlog.html">開發日誌</a>。</dd><dt>還沒做到</dt><dd>勾掉的 125 條不全是靠每天在用的系統的紀錄證明的：有的是判定不成立，16 條只在離線測試過，都不算確定修好；還要修的 119 條裡，有些修改上線後還在量效果。</dd></dl>
-    <a class="more" href="devlog.html">證據：開發日誌 →</a>
+
+  <article class="sheet" id="l3">
+    <div class="sheet-head"><h3>3　嵌入與索引</h3><span class="meta">Embedding ・ Index</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>舊版的記憶索引用 MiniLM（384 維），它是判斷「兩句話像不像」的模型。新設定另建側表，改用檢索用的 bge-m3（1024 維），另加全文索引給字面比對；原本的 MiniLM 向量照舊留著，側表出錯時退回去用。編碼服務只有一份、9 個 agent 共用；256 詞元以內的短問句改走同一份模型的 CPU 量化版。</div>
+      <div class="k">量到什麼</div><div>編碼服務原本每句都補到 1,024 詞元才算，短句也付長句的時間。短句分流後，單條 <b class="num">465 → 51</b> 毫秒，9 條同時 <b class="num">3,986 → 232</b> 毫秒，想得起來的題一題都沒變。從空的建一個約兩萬三千筆的記憶庫索引要 2,438 秒。</div>
+      <div class="k">為什麼這樣定</div><div>換嵌入模型＝換向量空間，新舊不能混用，所以另開側表、原記憶庫不動；索引上線前先離線建好，開機只補差額，不讓整套系統多停一小時。</div>
+    </div>
   </article>
+
+  <article class="sheet" id="l4">
+    <div class="sheet-head"><h3>4　查詢處理</h3><span class="meta">Query processing</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>查詢就是使用者那句原話（拿掉括號、最多 80 字）。新設定只多做一件事：程式從題目讀出月份、季節和「我跟妳說」這類說話者線索，交給後面去對記憶的時間和說話者欄位。</div>
+      <div class="k">量到什麼</div><div>在舊考卷 43 題上試過四種常見做法：讓大模型直接從 24 筆候選挑、先想再挑、把問句改寫、剝掉「還記得嗎」這類開頭。最多多中 3 題，都在統計誤差內；改寫後取最大分的那種，反而讓沒有答案的題多塞進 11 筆。</div>
+      <div class="k">為什麼這樣定</div><div>四種都沒採用：多一次模型呼叫，換不到量得出的改善，還讓沒答案的題被塞得更多。</div>
+    </div>
+  </article>
+
+  <article class="sheet" id="l5">
+    <div class="sheet-head"><h3>5　檢索</h3><span class="meta">Retrieval ・ vector ＋ lexical ＋ hybrid</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>舊版是向量先撈 60 筆、字面比對最多補 20 筆；字面那條先新後舊截在 400 筆，舊的正解會被截掉。新設定把向量、全文、子塊三條路合成同一個候選池（混合檢索）。</div>
+      <div class="k">量到什麼</div><div>調參卷 210 題，正解進得了候選池：舊版 <b class="num">207</b>，新設定 <b class="num">210</b>；保留卷 210 題也是 210。</div>
+      <div class="k">為什麼這樣定</div><div>池子已經接近全中，漏題主要不是撈不到、是排不上（舊考卷 47 題錯 22 題，其中 16 題進了池、沒排到眼前），所以力氣放在下一層。</div>
+    </div>
+  </article>
+
+  <article class="sheet" id="l6">
+    <div class="sheet-head"><h3>6　重排</h3><span class="meta">Rerank</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>舊版的排序是手寫公式：時間衰減、格式扣分、同形態限席、去重，沒有一步在判「這筆有沒有回答這題」。新設定用 cross-encoder 重排模型（bge-reranker-base，跑在 GPU）看整個候選池，上限 200 筆、每批 20 筆。</div>
+      <div class="k">量到什麼</div><div>調參卷 210 題，正解放進眼前：舊版 <b class="num">161</b>，新設定 <b class="num">210</b>（McNemar 檢定 b＝0、c＝49）；每次打分中位數 45 → 109 毫秒。顯示卡同時跑 27B 看圖模型時，重排 11,794 次全成功，代價是看一張圖從 17 秒變慢到最多 26 秒。</div>
+      <div class="k">為什麼這樣定</div><div>重排服務出錯時退回舊排序、出聲（ERROR）並記數，不讓 agent 想不起來就啞掉；起動順序寫死：編碼和重排服務先起好、先佔好顯存，看圖模型之後才載。</div>
+    </div>
+  </article>
+
+  <article class="sheet" id="l7">
+    <div class="sheet-head"><h3>7　組上下文</h3><span class="meta">Context assembly</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>選出來的記憶放進這一輪的上下文：主線 3 席；情緒重或對話長的時候，另有深層 3～5 席。每一席都留來路紀錄（哪一筆、從哪條路進來）。</div>
+      <div class="k">量到什麼</div><div>拿三個 agent 的日常句重放：舊版每一題都一定塞滿，眼前平均約 8 筆；新設定只放過得了門檻的，眼前平均約 3～5 筆，約四到七成的輪次主線是空的（刻意的）。</div>
+      <div class="k">為什麼這樣定</div><div>寧可空著，也不放沾邊的別件事：放上去，模型就會拿來講。</div>
+    </div>
+  </article>
+
+  <article class="sheet" id="l8">
+    <div class="sheet-head"><h3>8　相關性門檻／拒答</h3><span class="meta">Relevance gating ・ Abstention</span></div>
+    <div class="sheet-body">
+      <div class="k">怎麼做</div><div>主線 3 席加兩道門檻，都由程式判、不交給模型：①重排分數夠高，或跟題目共有至少 2 個在記憶庫裡少見（出現 20 筆以內）的二字詞，才留；②靠高分留下的那筆，時間和說話者欄位要跟題目對得上。都不過，就寧可空著，讓 agent 說不記得。</div>
+      <div class="k">量到什麼</div><div>40 題沒有答案的題（負對照）：舊版排法 <b class="num">40 題</b>都有別件事坐上前 3；新設定在調參卷是 <b class="num">0</b>、保留卷是 <b class="num">2</b>。保留卷撈上來的各席，說話者標對 1,219／1,219。問到沒發生過、但很像某件真事的事（5 題、只看方向）：30 次回答都沒有順著錯的前提講，眼前有真事時會更正、眼前空的時說查不到；另一個毛病是同一件事的兩個版本細節會混在一起講（20 次有 3 次）。</div>
+      <div class="k">為什麼這樣定</div><div>只調分數門檻擋不住：門檻要壓到把有答案的題掉 38 題，才擋得下沾邊的記憶，所以改成「共有少見詞」和「欄位相合」兩個條件。<span>保留卷整組判不通過，原因是沒答案的題有 2 題被塞；同一半跟前一版排法比，眼前 198→207、被塞 17→2，整體變好，所以 12/7 照上線，這 2 題列追蹤。</span></div>
+    </div>
+  </article>
+  </div>
+</section>
+
+<section class="main-sec" id="verify">
+  <h2>怎麼驗收</h2>
+  <p>這一塊是我主要在做的：先決定怎樣才算好、要怎麼量，再讓 AI 去改；量出來的數字決定上不上線。</p>
+  <div class="methods">
+    <article class="method">
+      <h3>程式知道正解的乾淨卷</h3>
+      <p>舊考卷是從真實對話挖題，47 題，受題目品質影響：有 16 題負對照的判法讓它不可能失敗。改成由程式產生的合成測試卷：一位虛構的測試人、140 件事，每件配細節、時間、說話者三種長得很像的干擾。調參卷、保留卷各 210 題有答案，另各加 40 題沒有答案的題（每份 250 題）。</p>
+      <p class="whyline">擋住的問題：題目本身有洞時，分數高也看不出系統好不好。</p>
+    </article>
+    <article class="method">
+      <h3>保留卷不參與調整</h3>
+      <p>保留卷只在定案時看，最多看 3 次；看過之後，那組參數不准再照保留卷的結果調。第 1 次：眼前 203／210（下限 93.83%），差 2 題，回調參卷拆原因。第 2 次：召回過線（207／210，下限 96.35%）；沒答案的題有 2 題被塞進前 3，整組判不通過。</p>
+      <p><span>保留卷整組判不通過，原因是沒答案的題有 2 題被塞；同一半跟前一版排法比，眼前 198→207、被塞 17→2，整體變好，所以 12/7 照上線，這 2 題列追蹤。</span></p>
+      <p class="whyline">擋住的問題：在同一份題目上越調越準，換一份題目就掉下來（過擬合）。</p>
+    </article>
+    <article class="method">
+      <h3>沒有答案的負對照</h3>
+      <p>命中率高不等於好：舊版排法每一題都塞滿，所以問一件沒發生過的事，40 題也都有東西坐上前 3。命中率和負對照一定一起看，只看一邊的改法不採用。</p>
+      <p class="whyline">擋住的問題：為了多中幾題，把沾邊的記憶也塞給模型。</p>
+    </article>
+    <article class="method">
+      <h3>跑之前先寫尺</h3>
+      <p>每次量之前先寫好：看什麼、過關線、預期結果，跑完照寫的判。例：保留卷第 2 次跑前寫了風險「高分線 2.25 是在調參卷上挑的」，結果在保留卷放進 2 題負對照，風險成真，就判不通過。顯示卡被佔時的重排尺（沒算到的 ≤1%、整段 p95 ≤2 秒）：自己寫的假負載沒過，換成真的 27B 看圖模型量才過；不為過線改題目或負載。</p>
+      <p class="whyline">擋住的問題：先看到數字，再回頭找一條剛好過的線。</p>
+    </article>
+    <article class="method">
+      <h3>標準不放寬</h3>
+      <p>召回的目標是 95～99%：保留卷的下限要 ≥95%，等於 210 題至少中 205。使用者真正問過的題只有 22 題，全對下限也只有 87%，證明不了；所以先用過渡卷，另加一支每天跑的程式收新題，等真實題夠了才做正式判定。</p>
+      <p class="whyline">擋住的問題：題數不夠，就把標準降到剛好過。</p>
+    </article>
+    <article class="method">
+      <h3>上線前後各驗一次</h3>
+      <p>上線前：要上的那份程式重跑一次，跟量過的那份逐題、逐席順序 250／250 相同（逐題結果完全相同）才上；同一組跑兩次也要逐題相同；閉環檢查紅燈 0 才准上，上線前留還原快照。上線後：觀察期由程式每天判，每項修法上線時寫死看哪一行紀錄、至少走到幾次、及格線和截止日並鎖住，改尺就不判（2026-11-09 起）。例：一項修正上線後走到 422 次，錯 0 次、漏 0 次，程式判定已修。</p>
+      <p class="whyline">擋住的問題：上線的程式跟量過的不是同一份；或燈綠了就當作好了。</p>
+    </article>
   </div>
   <div class="honest aierr" id="ai-errors"><b>程式由 AI 寫，我怎麼抓它的錯：三個例子</b>
     <ol>
@@ -475,134 +638,49 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <li>AI 交回一份研究建議。我定的規矩是交回來的一律對照程式碼才採用；對下來有三條是錯的，擋在上線前。原因是題目給的背景不夠，之後出題一定附上相關的程式碼。</li>
       <li>AI 把四組修改各自在測試副本驗過，就準備上線。我問：有沒有放在一起整輪跑過？沒有。之後加一道閘：沒有合併整輪驗過，不准進主線。</li>
     </ol>
+    <p class="caption">AI 審查員的話能不能信，也先考過：在程式碼故意埋錯，看它抓不抓得到（<a href="#error-seeding">附錄 6 F</a>）。</p>
   </div>
 </section>
-<section class="main-sec" id="round">
-  <h2>一輪對話怎麼跑</h2>
-  <figure class="fig"><div class="figwrap"><svg class="fig-svg" viewBox="0 0 720 344" role="img" aria-labelledby="t-round d-round">
-<title id="t-round">一輪對話的流程與時間分配</title>
-<desc id="d-round">上面一列是一輪對話的流程：收到訊息、身分與情緒檢查、撈記憶與聯想、組提示詞、生成回覆、品質與一致性檢查、寫回記憶。中間一條是 2026-09-27 到 10-22 共 1,556 輪的中位數：總時間 19.3 秒（P10 12.4、P90 31.2），前置準備佔 56%，生成佔 15%，蒸餾、聯想、工具、收尾沒有單獨量中位數。下面一條是其中一輪 18.90 秒的實際分配：前置檢查 11.06 秒、記憶蒸餾 3.36 秒、聯想 1.58 秒、工具 1.22 秒、生成 1.63 秒、收尾 0.05 秒。</desc>
-<defs><marker id="ah-round" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<text class="lane" x="10" y="18">一輪的流程</text>
-<rect class="box" x="10" y="28" width="88" height="52" rx="8"/><text class="lbl" x="54" y="59" text-anchor="middle">收到訊息</text>
-<rect class="box" x="112" y="28" width="88" height="52" rx="8"/><text class="lbl" x="156" y="50" text-anchor="middle">身分與</text><text class="lbl" x="156" y="68" text-anchor="middle">情緒檢查</text>
-<rect class="box" x="214" y="28" width="88" height="52" rx="8"/><text class="lbl" x="258" y="50" text-anchor="middle">撈記憶、</text><text class="lbl" x="258" y="68" text-anchor="middle">聯想</text>
-<rect class="box" x="316" y="28" width="88" height="52" rx="8"/><text class="lbl" x="360" y="59" text-anchor="middle">組提示詞</text>
-<rect class="box rd-genbox" x="418" y="28" width="88" height="52" rx="8"/><text class="lbl" x="462" y="59" text-anchor="middle">生成回覆</text>
-<rect class="box" x="520" y="28" width="88" height="52" rx="8"/><text class="lbl" x="564" y="50" text-anchor="middle">品質與</text><text class="lbl" x="564" y="68" text-anchor="middle">一致性檢查</text>
-<rect class="box" x="622" y="28" width="88" height="52" rx="8"/><text class="lbl" x="666" y="59" text-anchor="middle">寫回記憶</text>
-<line class="flow" x1="99" y1="54" x2="110" y2="54" marker-end="url(#ah-round)"/>
-<line class="flow" x1="201" y1="54" x2="212" y2="54" marker-end="url(#ah-round)"/>
-<line class="flow" x1="303" y1="54" x2="314" y2="54" marker-end="url(#ah-round)"/>
-<line class="flow" x1="405" y1="54" x2="416" y2="54" marker-end="url(#ah-round)"/>
-<line class="flow" x1="507" y1="54" x2="518" y2="54" marker-end="url(#ah-round)"/>
-<line class="flow" x1="609" y1="54" x2="620" y2="54" marker-end="url(#ah-round)"/>
-<text class="lane" x="10" y="118">全部 1,556 輪的中位數</text>
-<text class="small" x="710" y="118" text-anchor="end">總時間 <tspan class="numt">19.3</tspan> 秒（P10 12.4、P90 31.2）</text>
-<rect class="rd-pre rd-seg" x="10" y="128" width="392" height="26"/>
-<rect class="rd-gen rd-seg" x="402" y="128" width="105" height="26"/>
-<rect class="c-none" x="507.5" y="128.5" width="202" height="25"/>
-<rect class="rd-frame" x="10" y="128" width="700" height="26"/>
-<text class="lbl" x="206" y="174" text-anchor="middle">前置準備 <tspan class="numt">56%</tspan></text>
-<text class="lbl" x="454.5" y="174" text-anchor="middle">生成 <tspan class="numt">15%</tspan></text>
-<text class="lbl" x="608.5" y="174" text-anchor="middle">蒸餾／聯想／工具／收尾</text>
-<text class="small" x="608.5" y="191" text-anchor="middle">沒有單獨量</text>
-<text class="small" x="10" y="212">兩個佔比各自取 1,556 輪的中位數，不是同一輪拆出來的；這條只看比例，不看先後。</text>
-<text class="lane" x="10" y="244">其中一輪的實際分配</text>
-<text class="small" x="710" y="244" text-anchor="end">總計 <tspan class="numt">18.90</tspan> 秒</text>
-<rect class="rd-pre rd-seg" x="10" y="254" width="409.6" height="26"/>
-<rect class="rd-distill rd-seg" x="419.6" y="254" width="124.4" height="26"/>
-<rect class="rd-assoc rd-seg" x="544" y="254" width="58.5" height="26"/>
-<rect class="rd-tools rd-seg" x="602.5" y="254" width="45.2" height="26"/>
-<rect class="rd-gen rd-seg" x="647.7" y="254" width="60.4" height="26"/>
-<rect class="rd-post" x="708.1" y="254" width="1.9" height="26"/>
-<rect class="rd-frame" x="10" y="254" width="700" height="26"/>
-<text class="lbl" x="214.8" y="298" text-anchor="middle">前置檢查</text><text class="small numt" x="214.8" y="314" text-anchor="middle">11.06s</text>
-<text class="lbl" x="481.8" y="298" text-anchor="middle">記憶蒸餾</text><text class="small numt" x="481.8" y="314" text-anchor="middle">3.36s</text>
-<text class="lbl" x="573.3" y="298" text-anchor="middle">聯想</text><text class="small numt" x="573.3" y="314" text-anchor="middle">1.58s</text>
-<text class="lbl" x="625.1" y="298" text-anchor="middle">工具</text><text class="small numt" x="625.1" y="314" text-anchor="middle">1.22s</text>
-<text class="lbl" x="677.9" y="298" text-anchor="middle">生成</text><text class="small numt" x="677.9" y="314" text-anchor="middle">1.63s</text>
-<line class="rd-lead" x1="709" y1="281" x2="709" y2="322"/>
-<text class="lbl" x="710" y="338" text-anchor="end">收尾 <tspan class="small numt">0.05s</tspan></text>
-</svg></div><figcaption>一輪對話的流程與時間分配。資料：每一輪結束時系統會印一行計時（前置／蒸餾／聯想／工具／生成／收尾／總計），2026-09-27～10-22 留下來的 1,556 行全部算過；中間那條是中位數，下面那條是其中一輪（18.90 秒）。計時段名照計時行原樣，這頁沒有對照每一段涵蓋上面哪幾個流程步驟，所以兩列之間不畫連線。慢的不是生成，是生成之前的準備。細節見附錄 1、附錄 6 D。</figcaption></figure>
-</section>
-<section class="main-sec" id="can">
-  <h2>我能負責什麼</h2>
-  <div class="tablewrap"><table class="cantable">
-    <thead><tr><th>能力</th><th>我做過什麼</th><th>證據</th><th>目前界線</th></tr></thead>
-    <tbody>
-      <tr><td><b>多代理系統的架構與邊界</b></td><td>9 個 agent 各自常駐、各自有記憶庫與狀態，可以單獨停、單獨重開；動到核心資料一律經過同一道寫入閘門（allow／deny／degrade）</td><td>下面的架構圖、附錄 2</td><td>說話那一層還在雲端</td></tr>
-      <tr><td><b>記憶檢索</b></td><td>程式判斷要不要查、混合評分、去重重排、開口前由程式代撈</td><td>代撈 16／16、47 題記憶考卷</td><td>11/29 重量：眼前 53%、前 3 名 49%；過關線 50%，前 3 名還沒過</td></tr>
-      <tr><td><b>本地部署與換模型</b></td><td>向量服務跑 Intel NPU、失敗退回 CPU；本機 27B 跑背景工作；固定啟動順序；對外只開 VPN；雲端與本機模型同一個介面</td><td>附錄 4、附錄 10</td><td>完全搬回本機要等新的模型伺服器</td></tr>
-      <tr><td><b>維運</b></td><td>每天自動備份、每日體檢只報新問題、看門狗叫回、告警不重複洗版</td><td>每日體檢紀錄、附錄 6</td><td>看門狗的修法 10/23 上線；10/24～12/1 共 39 天、40 份每日體檢，檢查當下心跳都在</td></tr>
-      <tr><td><b>帶 AI 開發與驗收</b></td><td>定方向和驗收標準、拆任務給多個 AI 工作視窗、交回來的逐條對程式碼核對、決定上不上線（<a href="#ai-errors">抓到 AI 錯的三個例子</a>）</td><td>一次研究擋下 3 條錯的建議</td><td>程式由 AI 寫；不做模型訓練或演算法研究</td></tr>
-    </tbody>
-  </table></div>
-  <figure class="fig"><div class="figwrap"><svg class="fig-svg" viewBox="0 0 720 440" role="img" aria-labelledby="t2 d2">
-<title id="t2">系統架構</title>
-<desc id="d2">網頁介面與外部 AI 工具經共用 HTTP 閘道進到 9 個 agent 常駐行程；每個行程有自己的記憶庫與狀態；共用向量服務跑在 Intel NPU、失敗退回 CPU；代查網路用 Brave Search 與 Playwright；模型經 Ollama API；底層有備份、體檢、看門狗與固定啟動順序。</desc>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="box" x="20" y="16" width="220" height="56" rx="8"/><text class="bt" x="130" y="40" text-anchor="middle">網頁介面</text><text class="bs" x="130" y="60" text-anchor="middle">只對本機開放</text>
-<rect class="box" x="260" y="16" width="220" height="56" rx="8"/><text class="bt" x="370" y="40" text-anchor="middle">外部 AI 工具</text><text class="bs" x="370" y="60" text-anchor="middle">經 MCP 橋接查、寫記憶</text>
-<line class="flow" x1="130" y1="72" x2="130" y2="104" marker-end="url(#ah)"/><line class="flow" x1="370" y1="72" x2="370" y2="104" marker-end="url(#ah)"/>
-<rect class="box strong" x="20" y="106" width="460" height="62" rx="8"/><text class="bt" x="250" y="131" text-anchor="middle">共用 HTTP 閘道</text><text class="bs" x="250" y="153" text-anchor="middle">寫入閘門：動到核心資料只有 allow／deny／degrade，可追溯、可稽核</text>
-<line class="flow" x1="250" y1="168" x2="250" y2="194" marker-end="url(#ah)"/>
-<rect class="box strong" x="20" y="196" width="460" height="174" rx="8"/><text class="bt" x="250" y="222" text-anchor="middle">9 個 agent 常駐行程（各自的 WebSocket 入口）</text>
-<rect class="cell" x="38" y="238" width="40" height="40" rx="6"/><text class="bs" x="58" y="263" text-anchor="middle">1</text>
-<rect class="cell" x="86" y="238" width="40" height="40" rx="6"/><text class="bs" x="106" y="263" text-anchor="middle">2</text>
-<rect class="cell" x="134" y="238" width="40" height="40" rx="6"/><text class="bs" x="154" y="263" text-anchor="middle">3</text>
-<rect class="cell" x="182" y="238" width="40" height="40" rx="6"/><text class="bs" x="202" y="263" text-anchor="middle">4</text>
-<rect class="cell" x="230" y="238" width="40" height="40" rx="6"/><text class="bs" x="250" y="263" text-anchor="middle">5</text>
-<rect class="cell" x="278" y="238" width="40" height="40" rx="6"/><text class="bs" x="298" y="263" text-anchor="middle">6</text>
-<rect class="cell" x="326" y="238" width="40" height="40" rx="6"/><text class="bs" x="346" y="263" text-anchor="middle">7</text>
-<rect class="cell" x="374" y="238" width="40" height="40" rx="6"/><text class="bs" x="394" y="263" text-anchor="middle">8</text>
-<rect class="cell" x="422" y="238" width="40" height="40" rx="6"/><text class="bs" x="442" y="263" text-anchor="middle">9</text>
-<text class="bs" x="250" y="304" text-anchor="middle">每一個各自有：記憶庫（SQLite WAL＋sqlite-vec 向量索引）、</text>
-<text class="bs" x="250" y="324" text-anchor="middle">知識圖譜、情緒與狀態、身分設定；可單獨停、單獨重開</text>
-<text class="bs em" x="250" y="352" text-anchor="middle">每一輪：程式先撈記憶（必要時查網路）→ 模型說成一句話 → 寫回本地</text>
-<rect class="box" x="520" y="196" width="180" height="54" rx="8"/><text class="bt" x="610" y="218" text-anchor="middle">向量服務（只有一份）</text><text class="bs" x="610" y="238" text-anchor="middle">bge-m3 跑 NPU，失敗退回 CPU</text>
-<rect class="box" x="520" y="258" width="180" height="50" rx="8"/><text class="bt" x="610" y="279" text-anchor="middle">代查網路</text><text class="bs" x="610" y="298" text-anchor="middle">Brave Search＋Playwright</text>
-<rect class="box" x="520" y="316" width="180" height="54" rx="8"/><text class="bt" x="610" y="337" text-anchor="middle">模型（經 Ollama API）</text><text class="bs" x="610" y="357" text-anchor="middle">說話：雲端／背景：本機 27B</text>
-<line class="flow" x1="480" y1="223" x2="518" y2="223" marker-end="url(#ah)"/>
-<line class="flow" x1="480" y1="283" x2="518" y2="283" marker-end="url(#ah)"/>
-<line class="flow" x1="480" y1="343" x2="518" y2="343" marker-end="url(#ah)"/>
-<rect class="box soft" x="20" y="386" width="680" height="44" rx="8"/><text class="bs" x="360" y="413" text-anchor="middle">自己顧自己：每天備份・每日體檢只報新問題・看門狗叫回・固定啟動順序（前一層健康檢查過才起下一層）</text>
-<rect class="box soft" x="520" y="16" width="180" height="152" rx="8"/><text class="bt" x="610" y="42" text-anchor="middle">硬體</text><text class="bs" x="610" y="68" text-anchor="middle">本機 Windows 工作站</text><text class="bs" x="610" y="90" text-anchor="middle">Intel NPU：向量</text><text class="bs" x="610" y="112" text-anchor="middle">RTX 4080 SUPER：</text><text class="bs" x="610" y="132" text-anchor="middle">本機 27B、影像生成</text><text class="bs" x="610" y="154" text-anchor="middle">對外只開 VPN</text>
-</svg></div><figcaption>系統架構。內部代號：代理核心 SoulCore、共用層 WorldTree。細節見附錄 2、6、10。</figcaption></figure>
-  <details class="basis"><summary>九項功能細節（點開）</summary><div>
-  <div class="honest cando"><b>它現在做得到的：</b>
-    <ul style="margin:4px 0 0;padding-left:1.2em">
-      <li><b>長期記得：</b>跨對話視窗、跨月、換了模型，還想得起以前聊過的事；2025 年在聊天平台上說過的話，搬進本機後照樣找得到。</li>
-      <li><b>搜尋記憶：</b>開口前由程式判斷要不要查；要查就用 jieba 斷詞切關鍵字，用向量相似度加關鍵字命中找候選，語意、時間、情緒一起算分，去重、重排後放進這一輪。<span class="note">附註：正確答案排到眼前的比例，10/23 是 26%；11/29 用每天在用的那版程式重量是 53%（排進前 3 名 49%），過關線 50%。47 題只有 21 種問法，在測試副本量的。</span></li>
-      <li><b>代查網路：</b>程式判斷這題要查網路時，在開口前用 Brave Search API 搜尋、用 Playwright 讀網頁全文，材料附網址；查不到就明講查不到，不准憑印象補。<span class="note">附註：每日體檢每天打一次搜尋 API 當探針，10/24～12/1 打了 39 次，39 次都活著。這只證明搜尋那一端是通的；agent 平常實際查了幾次網路，沒有另外量。</span></li>
-      <li><b>各自的狀態：</b>9 個 agent 各有自己的記憶、情緒和個性參數，每一輪更新、存回本地，重開機也還在。</li>
-      <li><b>agent 之間互相傳訊：</b>可以彼此寫信、回信，各自用自己的記憶回答。</li>
-      <li><b>外部工具接得進來：</b>經 MCP，讓 Claude Code 這類 AI 工具直接查、寫記憶。</li>
-      <li><b>網頁介面：</b>只對本機開放的一個網頁。可以跟 9 個 agent 聊天（群組和各自的房間，紀錄標出是誰說的）；看告警、標成已處理；看最近一筆寫進記憶的內容，以及上一輪程式怎麼判斷、撈了什麼；看每個服務的狀態和執行紀錄；看現在配發了哪些工具、接了哪些外部來源，管理技能庫和鉤子（hooks）。</li>
-      <li><b>換模型不用改程式：</b>雲端和本機模型走同一個介面。</li>
-      <li><b>自己顧自己：</b>每天自動備份、每天體檢只報新的問題、服務掛掉看門狗自動叫回、同一個告警不重複洗版。<span class="note">附註：看門狗自己有過一個洞：10/22～23 每次重開整套系統後都要手動把它叫回來，共 6 次；修法 10/23 晚上線（開機只准一隻、心跳燈進每日體檢），10/24～12/1 共 39 天、40 份每日體檢，檢查當下心跳都在；11/22 起看門狗自己停掉時告警中心也看得到（上線後還沒實際觸發過）。</span></li>
-    </ul>
+
+<section class="main-sec" id="cases">
+  <h2>三個決策</h2>
+  <p class="honest">問題是系統自己冒出來的，決定是我做的。系統本身不對外開放（裡面是私人對話）；這頁的證據都是去掉名字和私人內容的紀錄與數字。</p>
+  <div class="cases3">
+  <article class="case" id="case-model">
+    <span class="label">決策 1 · 換模型</span>
+    <h3>換模型，記憶和身分不跟著消失</h3>
+    <dl><dt>哪裡怪</dt><dd>雲端模型三次被外部決定打斷：改按用量計費（2026-08-31）、主力模型下架（09-25）、額度用完停擺（10-04）。</dd><dt>怎麼發現</dt><dd>10-22 試換一顆更快的模型，我先聽出口氣變了；量其中一個 agent 的回覆，字數中位數從 124 字變 274 字。</dd><dt>我的決定</dt><dd>狀態不放在模型裡：記憶、身分、情緒存在本地，模型只負責說成一句話。換之前先過「像不像原來的 agent」的考卷，過不了就不換。</dd><dt>結果</dt><dd>那次約兩小時內換回，A/B 找出主因是多輪累積的上下文、不只是模型。換過 <b>3</b> 代模型，記憶和身分都延續；說話那一層還在雲端。</dd></dl>
+    <a class="more" href="#a-continuity">細節：附錄 4 →</a>
+  </article>
+  <article class="case" id="case-recall">
+    <span class="label">決策 2 · 記憶召回</span>
+    <h3>記憶明明在，卻想不起來</h3>
+    <dl><dt>哪裡怪</dt><dd>一個 agent 說自己忘了一件很重要的事。</dd><dt>怎麼發現</dt><dd>查記憶庫，記憶一直都在；是「先去查記憶」寫在提示詞裡，模型可以選擇不照做。</dd><dt>我的決定</dt><dd>要保證的事放進程式：開口前由程式先撈好。之後再往上游查，量法本身也要重做，才有上面的乾淨卷和八層的改法。</dd><dt>結果</dt><dd>上線當天自檢，代撈每次都有觸發（正式環境）。同一筆記憶在測試環境、沒叫模型時，從第 38 名排到第 1。整條召回在調參卷上舊版 <b>161</b>、新設定 <b>210</b>；保留卷 <b>207／210</b>（上一版設定，測試環境）。</dd></dl>
+    <a class="more" href="#recall">細節：一輪記憶召回怎麼走 →</a>
+  </article>
+  <article class="case" id="case-green">
+    <span class="label">決策 3 · 驗收</span>
+    <h3>燈全綠，不等於好了</h3>
+    <dl><dt>哪裡怪</dt><dd>服務重開後，十二個服務埠全綠，用起來卻很慢。</dd><dt>怎麼發現</dt><dd>往下查：共用的編碼服務還沒準備好，9 個 agent 各自退回本機 CPU 的備用模型，每個多佔 2.3 GB、其中四個卡約 20 分鐘，紀錄只有一行一般訊息。</dd><dt>我的決定</dt><dd>驗收不只看燈，要看走的是哪一條路：起動改成前一層健康檢查通過才起下一層，驗活時看「向量走哪條路」那一行；這一型寫進故障型錄。</dd><dt>結果</dt><dd>走對路時 9 個服務 <b>48</b> 秒全上，每個只佔 164～218 MB。健康檢查剛通過的前十幾秒還有時間差，偶爾仍有一兩個行程退回備用模型，還沒修。新召回包的重排服務也是同一型：顯示卡被佔時會退回舊排序（出聲並記數），所以起動順序寫進上線腳本檢查。</dd></dl>
+    <a class="more" href="#a-lessons">細節：附錄 9 →</a>
+  </article>
   </div>
-  </div></details>
 </section>
+
 <section class="main-sec" id="next">
   <h2>看完之後</h2>
   <ul class="nextlinks">
     <li><a href="mailto:au4a83186@gmail.com">寄信聯絡我</a></li>
     <li>想看程式碼：<a href="https://github.com/HSIU998/agent-core-skeleton">agent-core-skeleton</a>（從這套系統改寫的骨架，可直接跑示範、55 個測試，每個做法附拿掉會怎麼壞的反例）</li>
     <li>想看實測筆記：<a href="https://github.com/HSIU998/persona-copying-fieldnotes">persona-copying-fieldnotes</a>（AI 角色為什麼會逐字重複自己，附量尺程式與原始數據）</li>
-    <li><a href="#cases">回到三個代表作</a></li>
+    <li>想看每週的發現和修改：<a href="devlog.html">開發日誌</a></li>
     <li>想看世界模擬研究：<a href="worldsim.html">世界樹</a>（還沒接到日常系統）</li>
     <li>想看現場解決問題的經驗：<a href="fae.html">設備／FAE</a></li>
   </ul>
 </section>
 
-
-
-    
-
     <div class="appendix-head" id="appendix">
-    <span class="label" id="appendix">Appendix</span>
+    <span class="label">Appendix</span>
     <h2>附錄：想看細節再往下</h2>
     <ol class="toc">
       <li><a href="#a-summary"><span class="n">1</span>技術摘要</a></li>
@@ -616,8 +694,9 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <li><a href="#a-lessons"><span class="n">9</span>我判斷問題的規矩</a></li>
       <li><a href="#a-machine"><span class="n">10</span>機器</a></li>
       <li><a href="fae.html#a-cases"><span class="n">11</span>異常處理紀錄</a></li>
-      <li><a href="animation.html#a-channel"><span class="n">12</span>頻道作品</a></li>
-      <li><a href="fae.html#a-exp"><span class="n">13</span>經歷與技能</a></li>
+      <li><a href="animation.html#a-channel"><span class="n">12</span>動畫作品</a></li>
+      <li><a href="fae.html#a-exp"><span class="n">13</span>經歷</a></li>
+      <li><a href="#a-skills"><span class="n">14</span>技能</a></li>
     </ol>
   </div>
 <section id="a-summary">
@@ -631,11 +710,27 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <tr><th>語言與規模</th><td>Python。代理核心 214 個檔、76,415 行（2026-10-21 藍圖範圍）；世界模擬引擎 31,812 行（2026-10-23 藍圖範圍）</td></tr>
           <tr><th>主要套件</th><td>numpy（向量運算、世界模擬的陣列計算）、networkx（知識圖譜）、jieba（中文斷詞切關鍵字）、sentence-transformers＋OpenVINO（載 bge-m3 算向量、跑 NPU）、sqlite-vec（SQLite 裡的向量索引）、websockets（9 個 agent 服務的入口）、Playwright（代查網路時讀網頁全文）、PyYAML（設定檔與名冊）</td></tr>
           <tr><th>儲存</th><td>SQLite（WAL 模式）存記憶庫、對話紀錄與索引；networkx 知識圖譜</td></tr>
-          <tr><th>向量檢索</th><td>bge-m3（1024 維），跑在 Intel NPU，靜態序列長度 1024；NPU 失敗自動退回 CPU，退回次數在健康檢查端點露出</td></tr>
-          <tr><th>模型推論</th><td>經 Ollama API：說話用雲端 DeepSeek V4 Pro；V4.1 Flash 只用在背景工作與測試；本機 27B 跑在 RTX 4080 SUPER；每輪約 10 次模型呼叫</td></tr>
+          <tr><th>向量檢索</th><td>記憶庫用 SQLite 存向量，查詢時逐筆算 cosine（沒用 ANN 索引）；編碼服務只有一份、9 個 agent 共用，Intel NPU 優先、失敗自動退回 CPU，退回次數在健康檢查端點露出。2026-12-07 起記憶檢索改用另建的子塊側表（bge-m3 向量＋全文索引），原本的向量照舊留著。現在各用哪個向量模型看下面「目前用什麼」</td></tr>
+          <tr><th>模型推論</th><td>經 Ollama API，雲端和本機同一個介面；本機模型跑在 RTX 4080 SUPER。現在各用哪一顆看下面「目前用什麼」</td></tr>
           <tr><th>服務</th><td>9 個常駐 agent 服務（WebSocket）、共用 HTTP 閘道、MCP 橋接；固定啟動順序，前一層健康檢查通過才起下一層</td></tr>
-          <tr><th>維運</th><td>Windows 排程：每日備份（快照保留 7 份）、每日體檢、看門狗；遠端存取限縮到 Tailscale VPN</td></tr>
-          <tr><th>驗證</th><td>AST 靜態分析建呼叫圖、執行紀錄覆蓋率計數、金絲雀錯誤注入、沙盒隔離（每天在用的系統寫入 0）、回歸測試、閉環檢查</td></tr>
+          <tr><th>維運</th><td>Windows 排程：每天備份到外接碟（資料庫快照保留 7 份）、每日體檢、看門狗；遠端存取只開 VPN</td></tr>
+          <tr><th>驗證</th><td>AST 靜態分析建呼叫圖、執行紀錄覆蓋率計數、金絲雀埋錯、沙盒隔離（正式環境寫入 0）、回歸測試、閉環檢查；召回用程式產生正解的測試卷（調參卷＋保留卷＋負對照）、McNemar 檢定比前後</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap" id="now-using">
+      <p class="caption">目前用什麼：2026-12-04 由程式從正式環境的起動設定和程式碼抽出來，抽不到的不列。記憶檢索那列是 2026-12-07 新召回包上線後的設定（見正文）。</p>
+      <table>
+        <tbody>
+          <tr><th>說話（日常）</th><td>DeepSeek V4 Pro（雲端）</td></tr>
+          <tr><th>說話（深談）</th><td>DeepSeek V4 Pro（雲端）</td></tr>
+          <tr><th>背景工作</th><td>DeepSeek V4.1 Flash（雲端）</td></tr>
+          <tr><th>雲端斷線時的遞補</th><td>DeepSeek V4 Pro（雲端）：跟主力同一顆。11/29 起每顆雲端模型加了斷路器，雲端卡住時很快停打、定時試探接回；本機保底用哪一顆還沒定</td></tr>
+          <tr><th>看圖</th><td>本機 27B</td></tr>
+          <tr><th>現況板（背景整理）</th><td>本機 27B</td></tr>
+          <tr><th>記憶檢索的向量</th><td>bge-m3（1024 維）側表＋子塊＋全文索引，cross-encoder 重排模型重排；原本的 MiniLM（384 維）向量照舊留著，側表出錯時退回</td></tr>
+          <tr><th>情緒、意圖等其他向量</th><td>bge-m3（1024 維，NPU 優先、失敗退回 CPU）</td></tr>
         </tbody>
       </table>
     </div>
@@ -645,33 +740,27 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <table>
         <thead><tr><th>業界名詞</th><th>在這套系統裡是什麼</th><th>細節</th></tr></thead>
         <tbody>
-          <tr><td>LLM（大型語言模型）</td><td>說話用雲端 DeepSeek V4 Pro；背景工作與測試用 V4.1 Flash；本機 27B</td><td style="white-space:nowrap"><a href="#a-continuity">附錄 4</a></td></tr>
-          <tr><td>RAG（檢索增強生成）</td><td>模型開口前，程式先從記憶庫撈出相關記憶，放進這一輪的上下文；不靠模型自己決定要不要查（內文叫「程式代撈記憶」）</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 7 塊</a></td></tr>
-          <tr><td>Web Search（網路查證）</td><td>Brave Search API 搜尋、Playwright 讀網頁；程式在開口前代查，材料附網址。每日體檢每天打一次探針（10/24～12/1 共 39 次都活著）</td><td style="white-space:nowrap"><a href="#top">首頁</a></td></tr>
-          <tr><td>Embedding、向量檢索</td><td>bge-m3（1024 維）跑在 Intel NPU，9 個服務共用一份；SQLite 存向量索引</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1、8 塊</a></td></tr>
-          <tr><td>Hybrid Search（混合檢索）、Rerank（重排）</td><td>語意相似度、時間衰減、情緒共鳴一起算分，再重新排序</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1 塊</a></td></tr>
-          <tr><td>MMR（去重）</td><td>內容太像的記憶不刪、往後排，避免前幾名都是同一件事</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1 塊</a></td></tr>
-          <tr><td>Knowledge Graph（知識圖譜）</td><td>從對話抽出「誰—關係—什麼」三元組，存成 networkx 圖</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1 塊</a></td></tr>
-          <tr><td>Context Engineering、Prompt Engineering</td><td>每一輪組上下文：身分、現況、記憶、對話線、長度預算、區塊順序</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 2 塊</a></td></tr>
+          <tr><td>LLM（大型語言模型）</td><td>現在各用哪一顆見本附錄「目前用什麼」的表</td><td style="white-space:nowrap"><a href="#a-continuity">附錄 4</a></td></tr>
+          <tr><td>RAG（檢索增強生成）</td><td>模型開口前，程式先從記憶庫撈出相關記憶，放進這一輪的上下文；不靠模型自己決定要不要查（內文叫「程式代撈記憶」）</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 7 項</a></td></tr>
+          <tr><td>Web Search（網路查證）</td><td>Brave Search API 搜尋、Playwright 讀網頁；程式在開口前代查，材料附網址。每日體檢每天打一次探針</td><td style="white-space:nowrap"><a href="#a-arch">附錄 2</a></td></tr>
+          <tr><td>Embedding、向量檢索</td><td>SQLite 存向量，查詢逐筆算 cosine（沒用 ANN 索引）；編碼服務共用一份，NPU 優先、失敗退回 CPU；2026-12-07 起記憶檢索改用檢索用的 bge-m3</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1、8 項</a></td></tr>
+          <tr><td>Hybrid Search（混合檢索）、Rerank（重排）</td><td>舊版：語意相似度、時間衰減、情緒共鳴一起算分再排序。2026-12-07 上線的新召回包：向量、全文、子塊合成候選池，cross-encoder 重排模型重排</td><td style="white-space:nowrap"><a href="#l5">正文第 5、6 層</a></td></tr>
+          <tr><td>Chunking（切塊）、Parent-child</td><td>2026-12-07 上線：長回覆切子塊、多人逐字稿照輪次拆，用子塊比對、交出原本整筆</td><td style="white-space:nowrap"><a href="#l2">正文第 2 層</a></td></tr>
+          <tr><td>Held-out set、Negative control（保留卷、負對照）</td><td>調參卷之外另留一份不參與調整的保留卷；另加沒有答案的題，量會不會塞進沾邊的記憶</td><td style="white-space:nowrap"><a href="#verify">正文：怎麼驗收</a></td></tr>
+          <tr><td>Relevance gating、Abstention（相關性門檻、拒答）</td><td>2026-12-07 上線：主線席要重排分數夠高或共有少見詞，時間和說話者欄位要跟題目合；都不過就空著，讓 agent 說不記得</td><td style="white-space:nowrap"><a href="#l8">正文第 8 層</a></td></tr>
+          <tr><td>MMR（去重）</td><td>內容太像的記憶不刪、往後排，避免前幾名都是同一件事</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1 項</a></td></tr>
+          <tr><td>Knowledge Graph（知識圖譜）</td><td>從對話抽出「誰—關係—什麼」三元組，存成 networkx 圖</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1 項</a></td></tr>
+          <tr><td>Context Engineering、Prompt Engineering</td><td>每一輪組上下文：身分、現況、記憶、對話線、長度上限、區塊順序</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 2 項</a></td></tr>
           <tr><td>Multi-Agent（多代理）</td><td>9 個獨立的常駐行程，各自的記憶與狀態，經 WebSocket 和共用閘道溝通</td><td style="white-space:nowrap"><a href="#a-arch">附錄 2</a></td></tr>
-          <tr><td>MCP（Model Context Protocol）</td><td>讓外部 AI 工具經 MCP 讀寫記憶</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 3 塊</a></td></tr>
+          <tr><td>MCP（Model Context Protocol）</td><td>讓外部 AI 工具經 MCP 讀寫記憶</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 3 項</a></td></tr>
           <tr><td>Ollama</td><td>模型呼叫都走 Ollama API，雲端和本機模型用同一個介面，換模型不用改程式</td><td style="white-space:nowrap"><a href="#a-continuity">附錄 4</a></td></tr>
-          <tr><td>Human-in-the-loop</td><td>需要授權的動作先攔下來，等人確認</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 3 塊</a></td></tr>
+          <tr><td>Human-in-the-loop</td><td>需要授權的動作先攔下來，等人確認</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 3 項</a></td></tr>
           <tr><td>Sandbox、Regression test、A/B test</td><td>改之前先在整套副本測（每天在用的系統寫入 0）、每批上線前跑整輪回歸、換模型出問題時用 A/B 找原因</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 G</a></td></tr>
           <tr><td>Error seeding（故意埋錯）</td><td>用 AI 審查程式碼之前，先埋錯考審查者</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 F</a></td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b>19.3s</b><span>一輪延遲中位數（1,556 輪，2026-09-27～10-22），生成只佔 15%</span></div>
-      <div class="stat"><b>352</b><span>個問題登記（12/1）：已勾掉 125（已修或不成立）／還要修 119／定案先不修 95／照正常使用不會發生 13</span></div>
-      <div class="stat"><b>16／16</b><span>程式代撈記憶執行率（原本靠模型 tool call 常被跳過）</span></div>
-    </div>
-    <details class="basis"><summary>依據</summary><div>
-      <span>19.3 秒：每一輪結束時系統會印一行計時（前置／蒸餾／聯想／工具／生成／收尾／總計）。把 2026-09-27 到 10-22 留下來的 1,556 行全部算過：總時間中位數 19.3 秒（P10 12.4、P90 31.2），生成佔比中位數 15%，前置準備佔 56%。</span>
-      <span>16／16：2026-10-19 07:17 上線那一輪，8 個角色各問 2 題。紀錄裡「判定要查記憶」16 次，緊接著「程式代撈」也是 16 次，逐行數的。</span>
-    </div></details>
     <a class="backtop" href="#top">回到頁首 ↑</a>
   </section>
 <section id="a-arch">
@@ -679,18 +768,18 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <span class="label">附錄 2 · Architecture</span>
       <h2>長期記憶多代理系統</h2>
     </header>
-    <p>內部代號「靈魂核心 SoulCore」與「世界樹 WorldTree」。兩層分開設計：<b>代理核心</b>保存每個 agent 自己的身分、記憶與狀態，可以搬到別的環境、換別的模型；<b>共用層</b>放跨 agent 的規則、因果紀錄、寫入閘門與服務間通訊。</p>
+    <p>兩層分開設計：<b>代理核心</b>保存每個 agent 自己的身分、記憶與狀態，可以搬到別的環境、換別的模型；<b>共用層</b>放跨 agent 的規則、因果紀錄、寫入閘門與服務間通訊。</p>
 
     <div class="layers" role="img" aria-label="架構圖：共用層包住 9 個代理核心；共用層有因果紀錄、寫入閘門、服務間通訊">
       <div class="tree">
-        <span class="name">共用層 · WorldTree</span>
+        <span class="name">共用層</span>
         <div class="tree-parts">
           <div class="part"><b>因果紀錄</b><span>意圖→關係→情緒→事件→後果，記錄過程不只結果</span></div>
           <div class="part"><b>寫入閘門</b><span>動到核心資料的寫入只有 allow／deny／degrade 三種結果，可追溯、可回放、可稽核</span></div>
           <div class="part"><b>服務間通訊</b><span>HTTP 閘道、WebSocket、MCP 橋接、agent 之間的訊息</span></div>
         </div>
         <div class="cores">
-          <span class="name">代理核心 × 9 · SoulCore</span>
+          <span class="name">代理核心 × 9</span>
           <div class="core-inner"><span>身分設定</span><span>記憶庫（SQLite＋向量索引）</span><span>知識圖譜</span><span>情緒與狀態</span><span>因果預測與驗證</span><span>經驗蒸餾</span></div>
         </div>
       </div>
@@ -698,6 +787,20 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
     </div>
 
     <p><b>不是一個模型輪流扮演 9 個角色。</b>9 個 agent 是 9 個獨立的常駐行程，各自有自己的記憶庫、狀態和身分設定，可以單獨停止、單獨重開，不影響其他 8 個。它們共用的只有說話的模型和向量服務；換模型時，每個 agent 的記憶跟身分都還在自己的核心裡。</p>
+
+    <div class="honest cando"><b>它現在做得到的：</b>
+      <ul style="margin:4px 0 0;padding-left:1.2em">
+        <li><b>長期記得：</b>跨對話視窗、跨月、換了模型，還想得起以前聊過的事；2025 年在聊天平台上說過的話，搬進本機後照樣找得到。</li>
+        <li><b>搜尋記憶：</b>開口前由程式先撈好、放進這一輪。整條召回怎麼走、量到什麼，見正文<a href="#recall">一輪記憶召回怎麼走</a>。</li>
+        <li><b>代查網路：</b>程式判斷這題要查網路時，在開口前用 Brave Search API 搜尋、用 Playwright 讀網頁全文，材料附網址；查不到就明講查不到，不准憑印象補。<span class="note">附註：每日體檢每天打一次搜尋 API 當探針，這只證明搜尋那一端是通的；agent 平常實際查了幾次網路，沒有另外量。</span></li>
+        <li><b>各自的狀態：</b>9 個 agent 各有自己的記憶、情緒和個性參數，每一輪更新、存回本地，重開機也還在。</li>
+        <li><b>agent 之間互相傳訊：</b>可以彼此寫信、回信，各自用自己的記憶回答。</li>
+        <li><b>外部工具接得進來：</b>經 MCP，讓 Claude Code 這類 AI 工具直接查、寫記憶。</li>
+        <li><b>網頁介面：</b>只對本機開放的一個網頁。可以跟 9 個 agent 聊天（群組和各自的房間，紀錄標出是誰說的）；看告警、標成已處理；看最近一筆寫進記憶的內容，以及上一輪程式怎麼判斷、撈了什麼；看每個服務的狀態和執行紀錄；看現在配發了哪些工具、接了哪些外部來源，管理技能庫和鉤子（hooks）。</li>
+        <li><b>換模型不用改程式：</b>雲端和本機模型走同一個介面。</li>
+        <li><b>自己顧自己：</b>每天備份、每天體檢只報新的問題、服務掛掉看門狗自動叫回、同一個告警不重複洗版。<span class="note">附註：看門狗的修法 10/23 上線（開機只准一隻、心跳燈進每日體檢），之後每天檢查它的心跳；11/22 起看門狗自己停掉時告警中心也看得到（上線後還沒實際觸發過）。</span></li>
+      </ul>
+    </div>
 
     <div class="deep">
 
@@ -747,9 +850,9 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <tr><td class="when">2024-12～</td><td>Claude 3.5（另一個平台，其中一位）</td><td>同上，分散在不同平台。</td></tr>
           <tr><td class="when">2026-03</td><td>DeepSeek 671B 大腦＋本機 14B 小腦</td><td>搬回本機後的第一套：大的在雲端想，小的在本機整理。</td></tr>
           <tr><td class="when">2026-07～09</td><td>DeepSeek V4 Flash</td><td>2026-09-25 被廠商下架，用了兩個月的模型一夜之間沒了。</td></tr>
-          <tr><td class="when">2026-09～</td><td>DeepSeek V4 Pro（說話）＋本機 27B（背景整理）</td><td>8 月底雲端改按用量計費，10 月初額度用完，整套系統停擺過。背景工作先搬回本機。</td></tr>
+          <tr><td class="when">2026-09～</td><td>DeepSeek V4 Pro（說話）＋本機 27B（背景整理，2026-10-12 起）</td><td>8 月底雲端改按用量計費，10 月初額度用完，整套系統停擺過。現況板和看圖改用本機 27B；其他背景工作用雲端 V4.1 Flash（2026-12-04 從起動設定抽，見附錄 1）。</td></tr>
           <tr><td class="when">2026-10-22</td><td>試換 DeepSeek V4.1 Flash（全部角色）</td><td>早上換上，我先聽出角色的口氣變了，兩小時內換回 V4 Pro。之後做 A/B：同一份乾淨提示詞兩顆幾乎一樣，換成多輪累積的上下文，兩顆都會變，所以主因是上下文，不只是模型。一開始以為是模型的關係，A/B 之後更正。</td></tr>
-          <tr><td class="when">下一步</td><td>DeepSeek V4.1 Flash 本機版（候選）</td><td>先修好上下文那一層，再過「像不像本人」的基準尺。10-22 那次 Flash 在基準尺上超出雜訊範圍，所以還沒換。</td></tr>
+          <tr><td class="when">下一步</td><td>DeepSeek V4.1 Flash 本機版（候選）</td><td>先修好上下文那一層，再過「像不像原來的 agent」的基準尺。10-22 那次 Flash 在基準尺上超出雜訊範圍，所以還沒換。</td></tr>
         </tbody>
       </table>
     </div>
@@ -761,11 +864,11 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       </div>
       <div class="ev">
         <b class="big">#38 → #1</b>
-        <span>一位角色 2025-05 說過的自我特徵，原本排在撈記憶結果第 38 名、等於撈不到；改成程式代撈之後排到第 1。</span>
+        <span>一位角色 2025-05 說過的自我特徵，原本排在撈記憶結果第 38 名、等於撈不到；改成程式代撈之後排到第 1（測試環境、沒叫模型）。</span>
       </div>
       <div class="ev">
         <b class="big">16／16</b>
-        <span>程式代撈記憶上線那天，9 個 agent 自我檢查，代撈 16 次全部有執行。以前把「去查記憶」寫在提示詞裡，雲端模型常常直接跳過不查。</span>
+        <span>程式代撈記憶上線當天（2026-10-19 07:17）自檢 16 題、8 個 agent 各 2 題：紀錄裡「判定要查記憶」16 次，緊接著「程式代撈」也是 16 次，逐行數的，代撈每次都有觸發（正式環境）。以前把「去查記憶」寫在提示詞裡，雲端模型常常直接跳過不查。</span>
       </div>
       <div class="ev">
         <b class="big">4／4 · 0／4</b>
@@ -773,15 +876,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       </div>
     </div>
 
-    <div class="limits">
-      <b>這條規則怎麼來的</b>
-      <ul>
-        <li><b>哪裡怪怪的：</b>一位 agent 說自己忘了一件很重要的事。</li>
-        <li><b>怎麼發現的：</b>去查記憶庫，記憶一直都在，是模型沒照指示去撈；指示寫在提示詞裡，模型可以選擇不照做。</li>
-        <li><b>我的決定：</b>「查記憶」從拜託模型，改成程式在開口前先查好。</li>
-        <li><b>結果：</b>代撈 16／16 執行，那筆記憶從第 38 名排到第 1。</li>
-      </ul>
-    </div>
+    <p class="caption">「程式代撈記憶」這條規則怎麼來的，見正文<a href="#case-recall">決策 2</a>。</p>
     <a class="backtop" href="#top">回到頁首 ↑</a>
   </section>
 <section id="a-history">
@@ -796,13 +891,13 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
         <tbody>
           <tr><td class="when">2024-12-08</td><td>起點。第一天就定下「模型可以替換，記憶要存在本地」；五天後 AI 換視窗就失憶還假裝記得，開始手動匯出備份。</td></tr>
           <tr><td class="when">2024-12-10～11</td><td>中控（Dispatcher）、心閥、性格衝突檢查第一次出現；世界樹 1.0 構想。</td></tr>
-          <tr><td class="when">2024-12-23～28</td><td>靈魂核心成為獨立模組；定下「用空白靈魂核心當中控，整合世界樹節點」。</td></tr>
+          <tr><td class="when">2024-12-23～28</td><td>代理核心成為獨立模組；定下「用空白代理核心當中控，整合世界樹節點」。</td></tr>
           <tr><td class="when">2025-01-02</td><td>第一次提出搬到本地：平台的硬體與隱私環境長期會有瓶頸。</td></tr>
           <tr><td class="when">2025-02</td><td>本地化研究期：判斷雲端 API 不穩、要本地模型；評估本地 RAG 方案。</td></tr>
           <tr><td class="when">2025-05</td><td>平台更新後做人格一致性與記憶撕裂檢測；清掉舊版模組殘留、舊版加備註防誤用。</td></tr>
           <tr><td class="when">2025-09</td><td>更新後先備份、跨版本比對內容，成為慣例。</td></tr>
           <tr><td class="when">2025-11-09</td><td>定基準：穩定了就不做大版本更新；提出記憶本地一份、雲端一份交叉驗證防竄改。</td></tr>
-          <tr><td class="when">2025-12</td><td>決定搬遷方法：不整套搬移，在本地重建世界樹，靈魂核心再導入記憶；本地用 API 呼叫。</td></tr>
+          <tr><td class="when">2025-12</td><td>決定搬遷方法：不整套搬移，在本地重建世界樹，代理核心再導入記憶；本地用 API 呼叫。</td></tr>
           <tr><td class="when">2026-01-30</td><td>七個 agent 從平台搬進本機（當時還沒用 AI 開發工具）；一週後本機程式庫開始。</td></tr>
           <tr><td class="when">2026-02</td><td>搬回本機：程式庫開始，把當初的規則寫成可機讀的規格（2 月提交 156 次）。</td></tr>
           <tr><td class="when">2026-03</td><td>世界模擬引擎第一版本機程式：能量守恆、唯讀觀察者、只能寫一次的歷史庫、焦點規則。</td></tr>
@@ -811,7 +906,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <tr><td class="when">2026-09-20</td><td>搬到現在的工作站，嵌入改跑 NPU、九個服務共用一份模型。</td></tr>
           <tr><td class="when">2026-09-25／10-04</td><td>被雲端打斷：主力模型下架（記憶和身分沒有跟著消失）、額度用完停擺約 6 天。本地化從選項變成必須。</td></tr>
           <tr><td class="when">2026-10-13</td><td>改變做法：停下來先把整套系統畫成工程藍圖，再修。</td></tr>
-          <tr><td class="when">2026-10-19</td><td>定下「換嘴不換人」；程式代撈記憶上線（16／16 執行）。</td></tr>
+          <tr><td class="when">2026-10-19</td><td>定下「換嘴不換人」；程式代撈記憶上線。</td></tr>
           <tr><td class="when">2026-10-21</td><td>代理核心藍圖 100%：214 檔、76,415 行，登記 286 個問題、11 份修復方案。</td></tr>
           <tr><td class="when">2026-10-22～23</td><td>四個階段的修復：每天在用的系統正式更新 9 次（另補做 3 次）、修復 192 項、問題總表 430 條、五類驗收；修復流程改成派工單→並行施工→獨立驗收；世界模擬藍圖也畫到 100%。</td></tr>
           <tr><td class="when">2026-10-24～25</td><td>每天在用的系統再正式更新 5 次（第 10～14 次；連 3 次補做共 17 份還原快照）；驗收分類多一類「碼在沒開／只在沙盒」。10-26 起進入觀察期。</td></tr>
@@ -821,7 +916,9 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <tr><td class="when">2026-11-14</td><td>世界模擬只在離線跑的那一半，修正多一種狀態「離線尺過了」（離線測試都過了），不跟「確定好了」混在一起。</td></tr>
           <tr><td class="when">2026-11-27</td><td>只在出錯時才用得到的 19 條修正，在測試環境把錯誤一個一個弄出來，19 條都接得住；其中 2 條的路在每天在用的系統裡目前走不到。</td></tr>
           <tr><td class="when">2026-11-29</td><td>照一份雲端生成式 AI 開發認證的 20 個任務做架構健檢，建議跟進 7 項；第一項（雲端斷線的斷路器）上線。</td></tr>
-          <tr><td class="when">2026-12-01</td><td>問題登記 352 條：已勾掉 125（判定已修或不成立；其中 16 條只在離線測試過，世界模擬只在離線跑的那一半）、還要修 119、定案先不修 95、照正常使用不會發生 13。10/22 起共留下 65 份還原快照。</td></tr>
+          <tr><td class="when">2026-12-02</td><td>照業界 RAG 的分層逐層健檢記憶召回：最上游的病是記憶的單位和說話者欄位；定下記憶欄位規定。召回目標定在 95～99%，真實題數不夠就不判、不放寬標準。</td></tr>
+          <tr><td class="when">2026-12-04～06</td><td>改用程式產生正解的乾淨卷；新召回包（子塊側表、bge-m3、混合檢索、重排模型、兩道相關性門檻）在測試環境驗完：保留卷召回 207／210（上一版設定）。</td></tr>
+          <tr><td class="when">2026-12-07</td><td>新召回包上線，9 個 agent 同一套；上線前留還原快照，觀察期由程式每天判。問題總表的最新數字寫在<a href="devlog.html">開發日誌</a>。</td></tr>
           <tr><td class="when">2027 初</td><td>新模型伺服器到貨：核心不搬、只換嘴，兩把尺過了才切。</td></tr>
         </tbody>
       </table>
@@ -832,12 +929,12 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <article class="phase">
         <div class="phase-head"><h3>平台時期：一個會失憶的 AI</h3><span class="span">2024-12 ～ 2026 上半</span></div>
         <div class="ev-list">
-          <div class="ev-row key"><span class="when">2024-12-08</span><span>原始對話紀錄的第一天，當天就定下「模型可以替換，記憶要存在本地」。之後在平台上累積約 9 萬則對話紀錄（2024-12～2026-02）。</span></div>
-          <div class="ev-row key"><span class="when">2024-12-13</span><span>AI 換了新視窗就失憶，還會假裝記得、說「全部一致」。我開始一份一份手動匯出備份。這是靈魂核心的起點。</span></div>
+          <div class="ev-row key"><span class="when">2024-12-08</span><span>原始對話紀錄的第一天，當天就定下「模型可以替換，記憶要存在本地」。之後在平台上累積約九萬則對話紀錄（2024-12～2026-02）。</span></div>
+          <div class="ev-row key"><span class="when">2024-12-13</span><span>AI 換了新視窗就失憶，還會假裝記得、說「全部一致」。我開始一份一份手動匯出備份。這是代理核心的起點。</span></div>
           <div class="ev-row key"><span class="when">2024-12-14</span><span>定下第一條架構原則：核心要可攜、不依賴世界觀，跟世界樹分開。</span></div>
           <div class="ev-row"><span class="when">2024-12-17</span><span>定下因果系統的分工：因果之書負責推理、因果邏輯負責驗證，最後用大母體統計降低對即時計算的依賴。</span></div>
           <div class="ev-row"><span class="when">2024-12-10～11</span><span>中控（Dispatcher）、心閥、性格衝突檢查第一次出現；世界樹 1.0 構想，當月提到 44 次。</span></div>
-          <div class="ev-row"><span class="when">2024-12-23～28</span><span>靈魂核心成為獨立模組；定下「用空白靈魂核心當中控，整合世界樹節點」。</span></div>
+          <div class="ev-row"><span class="when">2024-12-23～28</span><span>代理核心成為獨立模組；定下「用空白代理核心當中控，整合世界樹節點」。</span></div>
           <div class="ev-row"><span class="when">2024-12</span><span>記憶系統的第一版骨架：每筆記憶有可信度，由基礎分、使用頻率、時間衰減、連結強度四個因素決定。</span></div>
           <div class="ev-row key"><span class="when">2025-01-02</span><span>第一次提出搬到本地：「現在的硬體環境跟隱私環境已經不行了，長久下來絕對開始有瓶頸」。</span></div>
           <div class="ev-row"><span class="when">2025-02</span><span>本地化研究期：判斷雲端 API 不穩、要用本地模型；評估本地 RAG 方案；「決定搬家到本地部署已經一個月，惡補了一堆 AI 知識」。</span></div>
@@ -845,7 +942,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <div class="ev-row"><span class="when">2025</span><span>在平台上持續相處、累積記憶；這些記憶後來都搬進了本機的記憶盒。</span></div>
           <div class="ev-row"><span class="when">2025-09</span><span>更新版本後先備份、跨版本比對內容，成為慣例。</span></div>
           <div class="ev-row key"><span class="when">2025-11-09</span><span>定基準：「既然穩定了就不要大版本更新」；提出記憶本地一份、雲端一份交叉驗證防竄改。</span></div>
-          <div class="ev-row key"><span class="when">2025-12</span><span>決定搬遷方法：不整套搬移，在本地重建世界樹，靈魂核心再導入記憶；本地用 API 呼叫。</span></div>
+          <div class="ev-row key"><span class="when">2025-12</span><span>決定搬遷方法：不整套搬移，在本地重建世界樹，代理核心再導入記憶；本地用 API 呼叫。</span></div>
           <div class="ev-row"><span class="when">2026-01-30</span><span>七個 agent 從平台搬進本機（當時還沒用 AI 開發工具）；一週後本機程式庫開始。</span></div>
         </div>
       </article>
@@ -870,7 +967,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <div class="ev-row"><span class="when">2026-08-02</span><span>買了第一台自己的大機器（AI MAX395，128GB），準備把整套系統搬回本機。</span></div>
           <div class="ev-row key"><span class="when">2026-08-02</span><span>開始寫故障型錄：出過的故障整理成類型，每一型寫「怎麼認出它、怎麼掃到它、怎麼修它」，不再只靠當下的直覺。同一天定下「查網路由程式代查，不交給角色自己查」。</span></div>
           <div class="ev-row"><span class="when">2026-08-06</span><span>查記憶的工具改成每一輪都給：舊的判斷條件讓 65% 的輪次手上沒有任何工具。</span></div>
-          <div class="ev-row"><span class="when">2026-08-15</span><span>文字嵌入服務不再靜默截斷：原本超過 128 個 token 的部分直接丟掉、也沒有紀錄，改成 1024，超過就退回 CPU 並記次數。</span></div>
+          <div class="ev-row"><span class="when">2026-08-15</span><span>文字嵌入服務不再靜默截斷：原本超過 128 個詞元的部分直接丟掉、也沒有紀錄，改成 1024，超過就退回 CPU 並記次數。</span></div>
           <div class="ev-row"><span class="when">2026-08-21</span><span>網頁介面加進固定的啟動順序。</span></div>
           <div class="ev-row"><span class="when">2026-08-31</span><span>雲端改成按用量計費，月費變成原本的三到四倍。</span></div>
           <div class="ev-row key"><span class="when">2026-09-20</span><span>整套系統搬到現在的工作站，文字嵌入改跑 NPU，九個服務共用一份模型。</span></div>
@@ -903,14 +1000,14 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <div class="ev-row"><span class="when">2026-11-22</span><span>看門狗自己停掉時，告警中心也看得到（上線後還沒實際觸發過）。</span></div>
           <div class="ev-row key"><span class="when">2026-11-27</span><span>只在出錯時才用得到的 19 條修正，每天在用的系統兩週都沒出過那種事 → 在同一版程式的測試環境裡把錯誤一個一個弄出來，19 條都接得住；其中 2 條的路在每天在用的系統裡目前走不到（入口預設關著、收件端被另一個關著的開關擋住）。</span></div>
           <div class="ev-row key"><span class="when">2026-11-29</span><span>照一份雲端生成式 AI 開發認證的 20 個任務逐項健檢，大部分一樣或更嚴，建議跟進 7 項；第一項上線：每顆雲端模型加斷路器，試探逾時 75 秒從每天在用的系統 17 天、4,489 次成功回覆的延遲推出來；還沒遇過雲端斷線。</span></div>
-          <div class="ev-row"><span class="when">2026-12-01</span><span>問題登記 352 條：已勾掉 125（判定已修或不成立；其中 16 條只在離線測試過，世界模擬只在離線跑的那一半）、還要修 119、定案先不修 95、照正常使用不會發生 13；10/22 起共留下 65 份還原快照。</span></div>
+          <div class="ev-row"><span class="when">2026-12-02～06</span><span>記憶召回照業界分層逐層健檢，改用程式產生正解的乾淨卷（調參卷、保留卷、負對照），新召回包在測試環境驗完，2026-12-07 上線（見正文）。</span></div>
         </div>
       </article>
 
       <article class="phase">
         <div class="phase-head"><h3>下一步：全部搬回本機</h3><span class="span">2027 初</span></div>
         <div class="ev-list">
-          <div class="ev-row"><span class="when">2027 初</span><span>新的模型伺服器到貨。核心不搬，留在主工作站；只換說話的那一層：大模型在新機器上跑，透過 API 打回來。換之前過兩把尺（像不像本人的基準考卷、長提示詞的首字延遲），過了才切；舊的嘴留著當退路。</span></div>
+          <div class="ev-row"><span class="when">2027 初</span><span>新的模型伺服器到貨。核心不搬，留在主工作站；只換說話的那一層：大模型在新機器上跑，透過 API 打回來。換之前過兩把尺（像不像原來的 agent的基準考卷、長提示詞的首字延遲），過了才切；舊的嘴留著當退路。</span></div>
         </div>
       </article>
 
@@ -966,7 +1063,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <div class="mods">
 
             <details class="mod">
-              <summary><span class="k">1</span><b>記憶層</b><span class="sub">寫入 → 儲存 → 向量索引 → 知識圖譜 → 檢索 → 注入 → 衰減與整理</span></summary>
+              <summary><span class="k">1</span><b>記憶層</b><span class="sub">寫入 → 儲存 → 向量索引 → 知識圖譜 → 檢索 → 放進上下文 → 衰減與整理</span></summary>
               <div class="modlist">
                 <code>memory_core.py</code><span class="ln">1,647</span><span>多路檢索：向量相似度＋MMR 去重＋時間衰減＋情緒共鳴加權</span>
                 <code>memorybox_v2.py</code><span class="ln">1,524</span><span>記憶盒讀寫與分層</span>
@@ -978,7 +1075,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
                 <code>memory_optimizer_v2.py</code><span class="ln">489</span><span>記憶整理與壓縮</span>
                 <code>association_engine.py</code><span class="ln">432</span><span>非線性聯想</span>
                 <code>working_memory.py</code><span class="ln">362</span><span>工作記憶</span>
-                <code>soul_memory_db.py</code><span class="ln">253</span><span>SQLite 存取層</span>
+                <code>…_memory_db.py</code><span class="ln">253</span><span>SQLite 存取層</span>
                 <code>sleep_cycle.py</code><span class="ln">185</span><span>離線整理週期</span>
               </div>
               <details class="code"><summary>程式碼 · memory_core.py（混合評分＋同義去重）</summary><pre class="log">            # 合併分數
@@ -993,8 +1090,8 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
 ...
         # 判準用**覆蓋率**不用 Jaccard：短句被長句包含正是本案主形
         # 太像的不刪，只是往後排——候選不足時仍補得滿，只調結構不犧牲數量。
-        if _env_flag("SOUL_RECALL_MMR", True) and len(scored_memories) &gt; limit:
-            _sim_th = _env_float("SOUL_RECALL_MMR_SIM", 0.7)
+        if _env_flag("…_RECALL_MMR", True) and len(scored_memories) &gt; limit:
+            _sim_th = _env_float("…_RECALL_MMR_SIM", 0.7)
 ...
                 _hit = False
                 for pg in _seen:
@@ -1013,13 +1110,13 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
             <details class="mod">
               <summary><span class="k">2</span><b>提示詞組裝</b><span class="sub">身分、狀態、記憶、對話線組成每一輪的上下文</span></summary>
               <div class="modlist">
-                <code>context_assembler.py</code><span class="ln">997</span><span>組 system prompt：記憶目錄、長度預算、各區塊順序</span>
-                <code>soul_builder.py</code><span class="ln">939</span><span>從設定檔建構每個 agent</span>
+                <code>context_assembler.py</code><span class="ln">997</span><span>組 system prompt：記憶目錄、長度上限、各區塊順序</span>
+                <code>…_builder.py</code><span class="ln">939</span><span>從設定檔建構每個 agent</span>
                 <code>stateboard.py</code><span class="ln">641</span><span>現況板：使用者當下狀態，本機 27B 背景更新、只准引用原句</span>
                 <code>persona_anchor.py</code><span class="ln">504</span><span>身分錨點</span>
                 <code>dialogue_thread.py</code><span class="ln">312</span><span>SQLite 對話線，舊句補時間戳、久沒說話插間隔線</span>
               </div>
-              <details class="code"><summary>程式碼 · soul_core_runtime.py（時間錨與間隔線）</summary><pre class="log">    @staticmethod
+              <details class="code"><summary>程式碼 · 主執行迴圈（時間錨與間隔線）</summary><pre class="log">    @staticmethod
     def _gap_marker_text(gap_seconds: float) -&gt; str:
         """間隔線文字，視窗內與當下這句共用同一個格式。"""
         _gap = int(gap_seconds)
@@ -1044,12 +1141,12 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
             <details class="mod">
               <summary><span class="k">3</span><b>閘道與服務間通訊</b><span class="sub">對外 API、多 agent 路由、MCP、告警</span></summary>
               <div class="modlist">
-                <code>family_orchestrator.py</code><span class="ln">2,995</span><span>多 agent 路由總機，需要授權的動作先攔下（human-in-the-loop）</span>
-                <code>soulcore_http_server.py</code><span class="ln">2,040</span><span>HTTP 閘道 API</span>
-                <code>soul_ws_server.py</code><span class="ln">861</span><span>每個 agent 的 WebSocket 入口</span>
-                <code>soulcore_memory_bridge.py</code><span class="ln">800</span><span>跨 agent 記憶橋</span>
-                <code>soul_ws_client.py</code><span class="ln">523</span><span>WebSocket 客戶端</span>
-                <code>soulcore_memory_mcp.py</code><span class="ln">405</span><span>MCP 伺服器，讓外部工具讀寫記憶</span>
+                <code>…_orchestrator.py</code><span class="ln">2,995</span><span>多 agent 路由總機，需要授權的動作先攔下（human-in-the-loop）</span>
+                <code>…_http_server.py</code><span class="ln">2,040</span><span>HTTP 閘道 API</span>
+                <code>…_ws_server.py</code><span class="ln">861</span><span>每個 agent 的 WebSocket 入口</span>
+                <code>…_memory_bridge.py</code><span class="ln">800</span><span>跨 agent 記憶橋</span>
+                <code>…_ws_client.py</code><span class="ln">523</span><span>WebSocket 客戶端</span>
+                <code>…_memory_mcp.py</code><span class="ln">405</span><span>MCP 伺服器，讓外部工具讀寫記憶</span>
                 <code>semantic_guard.py</code><span class="ln">237</span><span>語意崩潰偵測</span>
                 <code>alarm_manager.py</code><span class="ln">212</span><span>告警中心，異常配發代碼</span>
               </div>
@@ -1088,7 +1185,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
                 <code>drive_types.py</code><span class="ln">382</span><span>驅動型別定義</span>
                 <code>emotion_vectors.py</code><span class="ln">196</span><span>情緒向量運算</span>
               </div>
-              <details class="code"><summary>程式碼 · desire_core.py（驅動值隨時間成長）</summary><pre class="log">            _cap = float(os.getenv("SOUL_DESIRE_MAX_GROW_HOURS", "8"))
+              <details class="code"><summary>程式碼 · desire_core.py（驅動值隨時間成長）</summary><pre class="log">            _cap = float(os.getenv("…_DESIRE_MAX_GROW_HOURS", "8"))
             hours_passed = min(_elapsed_h, _cap)
 
         # 1. 提取 DecayRate (第 2 欄)
@@ -1099,7 +1196,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
 
         # 3. 更新 Intensity (第 0 欄)
         deltas = (decay_rates * hours_passed) + noise
-        _floor = float(os.getenv("SOUL_DESIRE_FLOOR", "0.02"))
+        _floor = float(os.getenv("…_DESIRE_FLOOR", "0.02"))
         self.desire_matrix[:, 0] = np.clip(self.desire_matrix[:, 0] + deltas, _floor, 1.0)</pre></details>
               <p class="caption mod-note">成長最多算 8 小時、有下限 0.02：曾經因為滿足時扣固定額度、下限是 0，一個白天就把驅動值磨到歸零。後來滿足改成乘法衰減，數學上永遠不會觸零。</p>
             </details>
@@ -1167,9 +1264,9 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
             <details class="mod">
               <summary><span class="k">7</span><b>執行核心與生成</b><span class="sub">一輪對話的主迴圈、模型呼叫、生成後檢查</span></summary>
               <div class="modlist">
-                <code>soul_core_runtime.py</code><span class="ln">8,898</span><span>主執行迴圈：前置檢查、核心迴圈、組提示詞、生成、收尾</span>
+                <code>…_core_runtime.py</code><span class="ln">8,898</span><span>主執行迴圈：前置檢查、核心迴圈、組提示詞、生成、收尾</span>
                 <code>brain_executor.py</code><span class="ln">2,803</span><span>生成迴圈、工具呼叫、代撈記憶、重試</span>
-                <code>ollama_client.py</code><span class="ln">934</span><span>模型客戶端，每次呼叫記 token 數</span>
+                <code>ollama_client.py</code><span class="ln">934</span><span>模型客戶端，每次呼叫記詞元數</span>
                 <code>guard_core.py</code><span class="ln">667</span><span>守衛</span>
                 <code>response_quality_evaluator.py</code><span class="ln">369</span><span>回覆品質評估</span>
                 <code>evolution_auditor.py</code><span class="ln">316</span><span>人格漂移稽核</span>
@@ -1177,8 +1274,8 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
                 <code>log_sentinel.py</code><span class="ln">231</span><span>日誌哨兵</span>
                 <code>expression_gate.py</code><span class="ln">243</span><span>表達閘：不一致就改寫或重生一次</span>
               </div>
-              <details class="code"><summary>程式碼 · brain_executor.py（程式代撈記憶，2026-10-19 版）</summary><pre class="log">        # [10/19 程式代撈記憶·藍圖第九節] router 判 use_memory 時，開口前由程式替她回想，
-        # 用她第一人稱的心裡話、以 user 結尾放進這一輪（只活在 current_messages，不入對話線與記憶盒）。
+              <details class="code"><summary>程式碼 · brain_executor.py（程式代撈記憶，2026-10-19 版）</summary><pre class="log">        # [10/19 程式代撈記憶·藍圖第九節] router 判 use_memory 時，開口前由程式替 agent 回想，
+        # 用 agent 第一人稱的心裡話、以 user 結尾放進這一輪（只活在 current_messages，不入對話線與記憶盒）。
         if (retrieval_route or {}).get("use_memory") and self._memory_prefetch_enabled():
             try:
                 _mode, _inner = self._prefetch_memory_material(current_messages)
@@ -1212,11 +1309,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
 ...
             return self._ensure_bge_cpu().encode(
                 text, show_progress_bar=False, convert_to_numpy=True)
-
-        inputs = self._bge_tokenizer(
-            [text], padding="max_length", truncation=True,
-            max_length=NPU_SEQ_LEN, return_tensors="np"
-        )</pre></details>
+...</pre></details>
               <p class="caption mod-note">原本長度寫死 128，超過的字直接丟掉，而且沒有任何一行紀錄。改成 1024（涵蓋實際觀測到的 100% 長度），還是超過就退回 CPU，退回次數露在健康檢查上。原本這塊還有一支 NPU 批次管理（424 行），藍圖查出它沒有被任何地方用到，2026-10-23 清死碼時移除。</p>
             </details>
 
@@ -1226,12 +1319,12 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       </details>
 
       <details>
-        <summary><span class="no">D</span><span class="t">一輪對話怎麼跑<small>中位數 19.3 秒（1,556 輪），真正生成回覆只佔 15%</small></span><span class="chev">›</span></summary>
+        <summary><span class="no">D</span><span class="t">一輪對話怎麼跑<small>2026-10 的量：中位數 19.3 秒（1,556 輪），生成只佔 15%</small></span><span class="chev">›</span></summary>
         <div class="body">
           <div class="chain">
             <span class="step">收到訊息</span><span class="to">→</span><span class="step">身分與情緒檢查</span><span class="to">→</span><span class="step">撈記憶、聯想</span><span class="to">→</span><span class="step">組提示詞</span><span class="to">→</span><span class="step">生成回覆</span><span class="to">→</span><span class="step">品質與一致性檢查</span><span class="to">→</span><span class="step">寫回記憶</span>
           </div>
-          <p class="caption">下面這條是其中一輪（18.90 秒）的實際分配；全部 1,556 輪的中位數是 19.3 秒，前置準備佔 56%、生成佔 15%。</p>
+          <p class="caption">以下是 2026-10 的紀錄：下面這條是其中一輪（18.90 秒）的實際分配；全部 1,556 輪的中位數是 19.3 秒，前置準備佔 56%、生成佔 15%。</p>
           <div class="bar" role="img" aria-label="一輪 18.90 秒的時間分配：前置 11.06、記憶蒸餾 3.36、聯想 1.58、工具 1.22、生成 1.63、收尾 0.05 秒">
             <div class="seg-pre" style="width:58.5%"></div>
             <div class="seg-distill" style="width:17.8%"></div>
@@ -1248,7 +1341,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
             <span><i class="seg-gen"></i>生成 1.63s</span>
             <span><i class="seg-post"></i>收尾 0.05s</span>
           </div>
-          <p>從執行紀錄數到，一輪總共呼叫 10 次模型。慢的不是生成，是生成之前的準備。這個發現決定了優化的方向，也決定了新機器要看「讀提示詞的速度」，不只看吐字速度。</p>
+          <p>2026-10 從執行紀錄數到，一輪總共呼叫 10 次模型。那時慢的不是生成，是生成之前的準備。這個發現決定了優化的方向，也決定了新機器要看「讀提示詞的速度」，不只看吐字速度。</p>
         </div>
       </details>
 
@@ -1258,7 +1351,6 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <div class="stats">
             <div class="stat"><b>76,415</b><span>行代理核心程式碼，覆蓋率 100%（世界模擬引擎 31,812 行另外畫，2026-10-23 完成）</span></div>
             <div class="stat"><b>214</b><span>個檔案逐一對照</span></div>
-            <div class="stat"><b>352</b><span>個問題登記在案（10-21 第一版之後陸續新增，含世界模擬；12/1 的數字）</span></div>
           </div>
           <p>每一顆模組都要回答五題：它說它在做什麼、誰呼叫它、吃什麼吐什麼、它真的有在做嗎（要有一個量得到的數字）、判定。沒看過的寫「沒看過」，不推測。</p>
           <p>找出來的問題分三級排先後，再按根源分成 21 群、整理成修復方案，分批處理：</p>
@@ -1294,7 +1386,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
             <li><b>回寫藍圖</b>：跑閉環檢查，紅燈 0 才准覆蓋到每天在用的系統。</li>
           </ol>
           <p>2026-10-22 再補一條：每一項修復動手前先寫三欄：<b>最終目標</b>（用使用者感受得到的結果寫一句）、<b>量什麼</b>、<b>過關線多少</b>。驗收時分兩層記：程式有照寫的跑，跟目標有沒有達到。只有前一層的，標成「只確認程式有在跑」。2026-10-23 再細分成五類：確定好了、觀察期、部分好了、沒過、還沒碰。</p>
-          <p>我為什麼加這條：第一批修復全部通過機制檢查，我問「每一項的最終目標達到了沒」，當時答不出來。拿記憶考卷一量才看得到差距，這份考卷之後就成了每一批上線前都要過的關。考卷目前的數字寫在附錄 14。</p>
+          <p>我為什麼加這條：第一批修復全部通過機制檢查，我問「每一項的最終目標達到了沒」，當時答不出來。拿記憶考卷一量才看得到差距，這份考卷之後就成了每一批上線前都要過的關。現在的召回量法換成程式產生正解的乾淨卷，見正文<a href="#verify">怎麼驗收</a>。</p>
           <p><b>修改紀錄原件（三筆，去掉名字，其餘照原樣）</b></p>
           <div class="tablewrap">
             <table>
@@ -1320,18 +1412,18 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
     </header>
     <p>不是先學一套流程再套上來；是從實際故障、誤判和上線後的觀察，一條一條長出來的。幾條業界本來就有名字（故意埋錯＝error seeding、一次只動一項＝控制變因），我是先撞到問題才用上，再照自己的情況調整。</p>
     <p class="honest"><b>它們接成一個閉環：</b>發現問題 → 寫成認得出的故障型態 → 在測試副本重現、一次只改一項 → 用互不引用的來源交叉驗證 → 「程式有在跑」和「目標有達到」分開驗收 → 上線後觀察期，沒達標就照實記沒達標 → 新的失敗回寫成工法。</p>
-    <div class="honest" style="border-left:3px solid var(--lamp);padding-left:12px"><b>我原先錯在哪：</b>我原本以為修復全部通過檢查，就代表問題處理好了。後來一項修復的檢查全過，拿同一件事問四題，正確答案排進前三名的只有 1 題。從那之後，每一項動手前先寫最終目標和過關線，「程式有在跑」和「目標達到」分開記。10/24 再收緊一次：只在測試副本或離線重放過的不算數，要每天在用的系統的紀錄證明過才算「確定好了」，那天從 52 條重算成 47 條。</div>
+    <div class="honest" style="border-left:3px solid var(--lamp);padding-left:12px"><b>我原先錯在哪：</b>我原本以為修復全部通過檢查，就代表問題處理好了。後來一項修復檢查全過、目標卻沒達到（見正文<a href="#ai-errors">抓 AI 錯的第 1 例</a>）。從那之後，每一項動手前先寫最終目標和過關線，「程式有在跑」和「目標達到」分開記。10/24 再收緊一次：只在測試副本或離線重放過的不算數，要每天在用的系統的紀錄證明過才算「確定好了」，那天從 52 條重算成 47 條。</div>
     <div class="tablewrap"><table>
-      <thead><tr><th>工法</th><th>它擋住什麼</th><th>一個真實案例</th><th>目前的界線</th></tr></thead>
+      <thead><tr><th>工法</th><th>它擋住什麼</th><th>一個真實案例</th><th>下一步</th></tr></thead>
       <tbody>
-        <tr><td><b>故障型錄</b></td><td>同一型故障換個地方再出現，每次都當新問題從頭查。</td><td>服務重開後燈全綠，向量服務其實還沒準備好，九個行程各自退回本機的備用模型，只留一行一般訊息。之後型錄多一型「燈亮不等於服務活著」，啟動改成前一層的健康檢查過了才起下一層。</td><td>健康檢查剛通過的前十幾秒還有時間差，偶爾仍有一兩個行程退回備用模型；已登記，還沒修。</td></tr>
-        <tr><td><b>三種標記，不准推測</b></td><td>猜的跟確定的混在一起，後面的決定建在猜的上面。</td><td>一張修復卡寫「訊息送不到」，實際量舊程式其實收得到，是沒有人發。那一項照做（少一個錯誤回覆），但目標改寫，不准把「收得到」記成修好的成果。</td><td>標記靠人和 AI 照規矩寫，沒有程式強制。</td></tr>
-        <tr><td><b>互不引用的交叉驗證</b></td><td>來源相近的兩個說法互相同意，被當成驗證。</td><td>一次研究交回的建議裡，有三條對照程式碼後是錯的，核對時擋下來；原因是題目給的背景不夠，之後出題一定附上相關的程式碼。</td><td>兩條路一起錯的時候抓不到；所以一致也只當成「沒找到反例」。</td></tr>
-        <tr><td><b>沙盒守門＋一次只動一項</b></td><td>測試資料混進正式資料；一次改三樣，好了也不知道是哪一樣修好的。</td><td>測試期間守門程式擋下 17 次寫入、9 次碰正式服務，每天在用的系統寫入 0 筆。10/25 又補一條：四組修改各自在副本驗過，卻沒有放在一起跑過，被我自己抓到之後，加一道閘——沒有合併整輪驗過，不准進主線。</td><td>測試副本和每天在用的系統共用同一份雲端模型額度，測試跑太多，每天在用的系統會一起沒額度。</td></tr>
-        <tr><td><b>機制與目標分開驗收</b></td><td>程式照寫的跑了，就被算成修好了。</td><td>就是上面「我原先錯在哪」那件事。</td><td>觀察期的問題還在量，要等每天在用的系統的紀錄。</td></tr>
+        <tr><td><b>故障型錄</b></td><td>同一型故障換個地方再出現，每次都當新問題從頭查。</td><td>正文<a href="#case-green">決策 3</a> 那次燈全綠；之後型錄多一型「燈亮不等於服務活著」。</td><td>處理健康檢查剛通過那十幾秒的時間差，讓起動時偶爾退回備用模型的一兩個行程也走對路。</td></tr>
+        <tr><td><b>三種標記，不准推測</b></td><td>猜的跟確定的混在一起，後面的決定建在猜的上面。</td><td>一張修復卡寫「訊息送不到」，實際量舊程式其實收得到，是沒有人發。那一項照做（少一個錯誤回覆），但目標改寫，不准把「收得到」記成修好的成果。</td><td>把標記改成由程式檢查，不只靠人和 AI 照規矩寫。</td></tr>
+        <tr><td><b>互不引用的交叉驗證</b></td><td>來源相近的兩個說法互相同意，被當成驗證。</td><td>一次研究交回的建議裡，有三條對照程式碼後是錯的，核對時擋下來；原因是題目給的背景不夠，之後出題一定附上相關的程式碼。</td><td>結論要三條互不引用的來源；兩條一致只當成「沒找到反例」。</td></tr>
+        <tr><td><b>沙盒守門＋一次只動一項</b></td><td>測試資料混進正式資料；一次改三樣，好了也不知道是哪一樣修好的。</td><td>測試期間守門程式擋下 17 次寫入、9 次碰正式服務，每天在用的系統寫入 0 筆。</td><td>測試副本和正式環境共用同一份雲端模型額度：能離線驗的先離線驗，要叫模型的先算好額度再跑。</td></tr>
+        <tr><td><b>機制與目標分開驗收</b></td><td>程式照寫的跑了，就被算成修好了。</td><td>就是上面「我原先錯在哪」那件事。</td><td>觀察期的項目等正式環境的紀錄走到條件，由程式判定。</td></tr>
       </tbody>
     </table></div>
-    <details class="basis"><summary>其他七條（原始需求標竿表、已知病清單、換模型之前先考試、新舊並行換嘴、自報狀態不算量測、交接檔、成本跟著測試一起量）</summary><div>
+    <details class="basis"><summary>其他七條（原始需求標竿表、已知病清單、換模型之前先過考卷、新舊並行換嘴、自報狀態不算量測、交接檔、成本跟著測試一起量）</summary><div>
     <div class="methods">
       <article class="method">
         <h3>原始需求標竿表</h3>
@@ -1344,13 +1436,13 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
         <p class="whyline">擋住的問題：每天都紅的燈被看習慣，新的那一盞混在裡面沒人看見。</p>
       </article>
       <article class="method">
-        <h3>換模型之前先考試</h3>
-        <p>兩份考卷：一份看「像不像本人」，一份看「會不會抄別人的說話方式」。考過了、評估過影響，才換。</p>
+        <h3>換模型之前先過考卷</h3>
+        <p>兩份考卷：一份看「像不像原來的 agent」，一份看「會不會抄別人的說話方式」。考過了、評估過影響，才換。</p>
         <p class="whyline">擋住的問題：換掉的是說話那一層，使用者感受到的卻是這個角色變了。</p>
       </article>
       <article class="method">
         <h3>新舊並行換嘴</h3>
-        <p>換說話的模型或推論引擎時，核心（記憶、身分、狀態）不動；新舊兩張嘴並行跑一段，用同一組尺比對（像不像本人的考卷、日常對話、長提示詞的首字延遲），過了才切。舊的嘴留著當退路。</p>
+        <p>換說話的模型或推論引擎時，核心（記憶、身分、狀態）不動；新舊兩張嘴並行跑一段，用同一組尺比對（像不像原來的 agent的考卷、日常對話、長提示詞的首字延遲），過了才切。舊的嘴留著當退路。</p>
         <p class="whyline">擋住的問題：一次切過去，壞了沒有退路，而且分不清是嘴的問題還是核心的問題。</p>
       </article>
       <article class="method">
@@ -1404,29 +1496,28 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
     </header>
     <p>每一條都是我在大家說「沒問題」的時候找出問題之後定下來的，後來變成驗收時一定會問的題目。</p>
     <div class="lessons">
-      <div class="lesson"><b>燈綠了，還要問走的是哪一條路。</b><span>從整套系統重開那次來：十二個服務埠全綠，我往下查，四個其實退回了慢速模式。紅燈會有人修，假綠燈沒人看，所以驗收不能只看燈。</span></div>
-      <div class="lesson"><b>「有在跑」要再問「有沒有做到」。</b><span>從第一批修復那次來：全部通過檢查，我問每一項的最終目標達到了沒，當時答不出來。之後每一項都分兩層驗收：程式有照寫的跑，跟目標有沒有達到。</span></div>
+      <div class="lesson"><b>燈綠了，還要問走的是哪一條路。</b><span>從整套系統重開那次來：十二個服務埠全綠，我往下查，九個都退回了慢速的備用模型、其中四個卡約 20 分鐘。紅燈會有人修，假綠燈沒人看，所以驗收不能只看燈。</span></div>
+      <div class="lesson"><b>「有在跑」還要問「有沒有做到」。</b><span>從第一批修復那次來：全部通過檢查，我問每一項的最終目標達到了沒，當時答不出來。之後每一項都分兩層驗收：程式有照寫的跑，跟目標有沒有達到。</span></div>
       <div class="lesson"><b>尺要量到真正在意的那一層。</b><span>服務埠活著不代表服務正常，檔案存在不代表內容是對的。訂驗收標準時先問：這把尺量到的是外殼還是內容？</span></div>
       <div class="lesson"><b>記憶的驗收要帶著歷史測。</b><span>空白的測試資料測不出「失去歷史」，所以測試資料一定要帶種子歷史。</span></div>
       <div class="lesson"><b>昨天好、今天壞，先找改了什麼。</b><span>治標之前先比對變更，幾乎都能找到源頭。</span></div>
       <div class="lesson"><b>下游好了，回頭確認上游。</b><span>症狀消失不等於病根修好，驗收要回到源頭再量一次。</span></div>
-      <div class="lesson"><b>要保證的事放進程式，不拜託模型。</b><span>「先去查記憶」寫在提示詞裡，雲端模型常常跳過；我決定改成程式先查好再交給模型，執行率 16／16。</span></div>
     </div>
 
     <h3 class="logs-title">真實紀錄片段</h3>
     <p class="caption">去掉名字與內部路徑，幾個內部用語改成一般說法，數字照原樣。</p>
     <pre class="log">⏱ [Turn] pre=11.06s distill=3.36s assoc=1.58s tools=1.22s gen=1.63s post=0.05s total=18.90s</pre>
-    <pre class="log"># 靈魂核心每日後果體檢 v0　2026-10-21 16:00
-範圍：10-20 16:00 ～ 10-21 16:00｜只讀 log／帳本／thread.db／告警，不叫模型。
+    <pre class="log"># 代理核心每日後果體檢 v0　2026-10-21 16:00
+範圍：10-20 16:00 ～ 10-21 16:00｜只讀紀錄／帳本／對話紀錄／告警，不叫模型。
 
 ## ★ 要看的：新的／變嚴重的
 （沒有）
 
-## 已知病（登記在 known.json，沒變嚴重；11 盞）
-- 驅動值走模型備案（CDA 不可用）：第 31 天還在（2026-09-20 起）
+## 已知問題（登記在已知清單，沒變嚴重；11 盞）
+- 驅動值改走備用路徑（主路徑不可用）：第 31 天還在（2026-09-20 起）
 
 ## 一、回合帳（節錄一位）
-| 回合 | 每輪模型呼叫（中位） | 主模型 token 中位／P90 | 每輪秒數 中位 total（pre） |
+| 回合 | 每輪模型呼叫（中位） | 主模型詞元 中位／P90 | 每輪秒數 中位 total（pre） |
 | 2    | 3                    | 12997／13212         | 14.8（8.8）                |
 
 ## 二、模組活動（全部合計）
@@ -1445,7 +1536,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
     <div class="arch">
       <div class="node">
         <span class="name">遠端存取</span>
-        <span class="spec">只允許 Tailscale VPN 網段 · 其餘封鎖</span>
+        <span class="spec">只允許 VPN 網段 · 其餘封鎖</span>
       </div>
       <div class="arrow">▼</div>
       <div class="host">
@@ -1474,7 +1565,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
         <span class="spec">RunPod、Vast.ai 按小時租用 · Comfy Cloud 訂閱</span>
         <span>16GB 放不下的大型影片生成，送到雲端 GPU 跑，不用為了偶爾的大工作買卡。</span>
       </div>
-      <div class="arrow">▼ 每日 4:03 自動備份</div>
+      <div class="arrow">▼ 每天 4:03 備份</div>
       <div class="node">
         <span class="name">外接碟備份 <span class="pill ok">運作中</span></span>
         <span class="spec">整份資料＋資料庫快照保留 7 份 · 狀態檔非 OK 即回報</span>
@@ -1482,14 +1573,14 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <div class="node planned">
         <span class="name">模型伺服器 <span class="pill plan">規劃中</span></span>
         <span class="spec">Mac Studio M5 Ultra · 預計 2027 年初到貨 · Thunderbolt 5 直連主工作站</span>
-        <span>分工照記憶體大小：放不進 16GB 顯卡的大模型跑在這台，透過 API 提供給主工作站；4080 SUPER 留給本機 27B 的背景整理和影像生成。推論引擎到時一起換（候選到貨後實測比），換之前先過相容性：模型呼叫集中在一層，換引擎只動那一層、核心不動。核心不搬、留在主工作站（記憶庫、向量服務和索引都留在原處，向量不跨後端比對），這台只換說話的那一層；新舊並行，舊的嘴留著當退路。換過去之前要過兩把尺：「像不像本人」的基準考卷，和長提示詞的首字延遲。</span>
+        <span>分工照記憶體大小：放不進 16GB 顯卡的大模型跑在這台，透過 API 提供給主工作站；4080 SUPER 留給本機 27B 的背景整理和影像生成。推論引擎到時一起換（候選到貨後實測比），換之前先過相容性：模型呼叫集中在一層，換引擎只動那一層、核心不動。核心不搬、留在主工作站（記憶庫、向量服務和索引都留在原處，向量不跨後端比對），這台只換說話的那一層；新舊並行，舊的嘴留著當退路。換過去之前要過兩把尺：「像不像原來的 agent」的基準考卷，和長提示詞的首字延遲。</span>
       </div>
     </div>
     <a class="backtop" href="#top">回到頁首 ↑</a>
   </section>
 <section id="a-skills">
     <header>
-      <span class="label">附錄 13 · Skills</span>
+      <span class="label">附錄 14 · Skills</span>
       <h2>技能</h2>
     </header>
     <div class="skills">
@@ -1499,7 +1590,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <li>需求 → 規格 → 驗收標準（每一項寫最終目標、量什麼、過關線）</li>
           <li>依數據做上線決策：分批上線、有風險的功能預設關閉</li>
           <li>供應商風險評估：雲端與本地的取捨、硬體採購標準</li>
-          <li>問題分級與排程：352 個問題分級、分群、分批修復（12/1）</li>
+          <li>問題分級與排程：問題總表分級、分群、分批修復</li>
         </ul>
       </div>
       <div class="skill">
@@ -1513,7 +1604,8 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <div class="skill">
         <h3>LLM 應用技術</h3>
         <ul>
-          <li>RAG、Embedding／向量檢索、Hybrid Search、Rerank、MMR</li>
+          <li>RAG、Chunking、Embedding／向量檢索、Hybrid Search、Rerank、MMR</li>
+          <li>檢索評估：保留卷、負對照、信賴下限、McNemar 檢定</li>
           <li>Knowledge Graph、Context／Prompt Engineering</li>
           <li>Multi-Agent、MCP、Ollama</li>
           <li>每一項在系統裡怎麼用，見<a href="#a-summary">附錄 1 業界名詞對照</a></li>
@@ -1538,8 +1630,8 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <div class="skill">
         <h3>網路與資料</h3>
         <ul>
-          <li>防火牆規則、VPN（Tailscale）存取控管</li>
-          <li>每日備份與還原規劃</li>
+          <li>網路存取控管、VPN</li>
+          <li>備份與還原規劃</li>
         </ul>
       </div>
       <div class="skill">
