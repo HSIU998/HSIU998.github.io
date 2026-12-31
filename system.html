@@ -479,11 +479,11 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
 <p class="lead">個人專案，程式由 AI 撰寫。我負責的是：定方向、寫驗收的尺、驗收交回來的東西，以及決定上不上線。</p></div>
 
 <div class="hero-stats" aria-label="三個量過的數字">
-  <div class="hstat"><b class="num">207／210</b><span>沒參與調整的 210 題保留卷：正解放進 agent 這一輪看得到的前幾筆記憶（單側 95% Clopper-Pearson 下限 96.35%）。量的是上一版設定；上線版只多一個條件開關，調參卷 250 題逐題相同，保留卷還沒用上線版跑。</span><span class="pill plan">合成測試卷・測試環境</span></div>
+  <div class="hstat"><b class="num">207／210</b><span>沒參與調整的 210 題保留卷：正解放進 agent 這一輪看得到的前幾筆記憶（單側 95% Clopper-Pearson 下限 96.35%）。這是 2026-12-05 考的，之後召回又上線過幾次更新；現在的線上版還沒考保留卷；調參卷 210 題則全部看得到。</span><span class="pill plan">合成測試卷・測試環境</span></div>
   <div class="hstat"><b class="num">16／16</b><span>程式代撈記憶上線當天（2026-10-19）自檢 16 題（8 個 agent 各 2 題），開口前由程式代撈每次都有觸發。</span><span class="pill ok">正式環境</span></div>
-  <div class="hstat"><b class="num">p95 769 ms</b><span>顯示卡同時被 27B 看圖模型佔著時，9 個 agent 同時撈記憶的整段延遲；重排 11,794 次、失敗 0。量的是前一版召回碼（6f20467）。</span><span class="pill plan">測試環境</span></div>
+  <div class="hstat"><b class="num">p95 769 ms</b><span>顯示卡同時被 27B 看圖模型佔著時，9 個 agent 同時撈記憶的整段延遲；重排 11,794 次、失敗 0。這是 2026-12-06 量的，之後更新的版本還沒重新量過。</span><span class="pill plan">測試環境</span></div>
 </div>
-<p class="honest">新召回包 2026-12-07 上線，9 個 agent 同一套；上線前留了還原快照，上線後的觀察期由程式每天判。問題總表和每週進度會一直變，寫在<a href="devlog.html">開發日誌</a>，這頁不放。</p>
+<p class="honest">新召回包 2026-12-07 上線，之後又更新四次（12/17、12/20、12/23、12/26），9 個 agent 同一套；每次上線前都留還原快照，上線後的觀察期由程式每天判。問題總表和每週進度會一直變，寫在<a href="devlog.html">開發日誌</a>，這頁不放。</p>
 
 <figure class="archmap" aria-labelledby="am-cap">
   <div class="am-row">
@@ -519,7 +519,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
   <div class="chain pipeline" aria-label="八層">
     <a class="step" href="#l1">資料進來</a><span class="to">→</span><a class="step" href="#l2">切塊</a><span class="to">→</span><a class="step" href="#l3">嵌入與索引</a><span class="to">→</span><a class="step" href="#l4">查詢處理</a><span class="to">→</span><a class="step" href="#l5">檢索</a><span class="to">→</span><a class="step" href="#l6">重排</a><span class="to">→</span><a class="step" href="#l7">組上下文</a><span class="to">→</span><a class="step" href="#l8">相關性門檻／拒答</a>
   </div>
-  <p class="caption">讀法：「舊版」是 2026-12-07 之前正式環境的程式，「新設定」是 12/7 上線的那一包。召回命中和負對照的數字，都用同一份「乾淨卷」在測試環境量（程式產生的合成測試卷，見下一節）：分調參卷和保留卷兩份，每份 210 題有答案、40 題沒答案，共 250 題。「眼前」指放進這一輪上下文的記憶：主線 3 席＋深層 3～5 席，最多 8 筆。其他數字各自註明怎麼量。</p>
+  <p class="caption">讀法：「舊版」是 2026-12-07 之前正式環境的程式，「新設定」是 12/7 上線的那一包；之後四次更新改到的層，另外寫在那一層的「之後的更新」。召回命中和負對照的數字，都用同一份「乾淨卷」在測試環境量（程式產生的合成測試卷，見下一節）：分調參卷和保留卷兩份，每份 210 題有答案、40 題沒答案，共 250 題。「眼前」指放進這一輪上下文的記憶：主線 3 席＋深層 3～5 席，最多 8 筆。其他數字各自註明怎麼量。</p>
 
   <div class="cases">
   <article class="sheet" id="l1">
@@ -552,9 +552,10 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
   <article class="sheet" id="l4">
     <div class="sheet-head"><h3>4　查詢處理</h3><span class="meta">Query processing</span></div>
     <div class="sheet-body">
-      <div class="k">怎麼做</div><div>查詢就是使用者那句原話（拿掉括號、最多 80 字）。新設定只多做一件事：程式從題目讀出月份、季節和「我跟妳說」這類說話者線索，交給後面去對記憶的時間和說話者欄位。</div>
+      <div class="k">怎麼做</div><div>查詢就是使用者那句原話（拿掉括號；12/7 上線時最多取 80 字）。新設定只多做一件事：程式從題目讀出月份、季節和「我跟妳說」這類說話者線索，交給後面去對記憶的時間和說話者欄位。</div>
       <div class="k">量到什麼</div><div>在舊考卷 43 題上試過四種常見做法：讓大模型直接從 24 筆候選挑、先想再挑、把問句改寫、剝掉「還記得嗎」這類開頭。最多多中 3 題，都在統計誤差內；改寫後取最大分的那種，反而讓沒有答案的題多塞進 11 筆。</div>
       <div class="k">為什麼這樣定</div><div>四種都沒採用：多一次模型呼叫，換不到量得出的改善，還讓沒答案的題被塞得更多。</div>
+      <div class="k">之後的更新</div><div>12/17：「誰說的、說的動作、是以前的事」三樣都有，才算在問誰說過的話；聽不準就當作沒講。12/26：超過 80 字的訊息改成逐句各自找、各自核對，像問題的句子優先，不再只看前 80 字。沒拿來調整過的長訊息 210 題，看得到正確記憶的有 <b class="num">209</b> 題。沒到標準的有兩項：沒發生過的事 160 題有 6 題多帶出記憶（標準 3 題）；最慢的 5% 多花 1.17 秒（標準 1 秒）。上線後長訊息確實變慢，準備時間中位數 2.7 → 5.7 秒，加速版在測試環境，未上線。</div>
     </div>
   </article>
 
@@ -582,6 +583,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <div class="k">怎麼做</div><div>選出來的記憶放進這一輪的上下文：主線 3 席；情緒重或對話長的時候，另有深層 3～5 席。每一席都留來路紀錄（哪一筆、從哪條路進來）。</div>
       <div class="k">量到什麼</div><div>拿三個 agent 的日常句重放：舊版每一題都一定塞滿，眼前平均約 8 筆；新設定只放過得了門檻的，眼前平均約 3～5 筆，約四到七成的輪次主線是空的（刻意的）。</div>
       <div class="k">為什麼這樣定</div><div>寧可空著，也不放沾邊的別件事：放上去，模型就會拿來講。</div>
+      <div class="k">之後的更新</div><div>12/17：跟題目問的人、月份對得上的排前面，行尾由程式寫出為什麼選它。調參卷 210 題，第一筆就放對的從 <b class="num">101</b> 題變 <b class="num">166</b> 題。12/20：問到歸檔的信件時放進信件內容，不再只有一行索引；另外寫的 6 封信、12 題都看得到答案。</div>
     </div>
   </article>
 
@@ -591,6 +593,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
       <div class="k">怎麼做</div><div>主線 3 席加兩道門檻，都由程式判、不交給模型：①重排分數夠高，或跟題目共有至少 2 個在記憶庫裡少見（出現 20 筆以內）的二字詞，才留；②靠高分留下的那筆，時間和說話者欄位要跟題目對得上。都不過，就寧可空著，讓 agent 說不記得。</div>
       <div class="k">量到什麼</div><div>40 題沒有答案的題（負對照）：舊版排法 <b class="num">40 題</b>都有別件事坐上前 3；新設定在調參卷是 <b class="num">0</b>、保留卷是 <b class="num">2</b>。保留卷撈上來的各席，說話者標對 1,219／1,219。問到沒發生過、但很像某件真事的事（5 題、只看方向）：30 次回答都沒有順著錯的前提講，眼前有真事時會更正、眼前空的時說查不到；另一個毛病是同一件事的兩個版本細節會混在一起講（20 次有 3 次）。</div>
       <div class="k">為什麼這樣定</div><div>只調分數門檻擋不住：門檻要壓到把有答案的題掉 38 題，才擋得下沾邊的記憶，所以改成「共有少見詞」和「欄位相合」兩個條件。<span>保留卷整組判不通過，原因是沒答案的題有 2 題被塞；同一半跟前一版排法比，眼前 198→207、被塞 17→2，整體變好，所以 12/7 照上線，這 2 題列追蹤。</span></div>
+      <div class="k">之後的更新</div><div>負對照 40 題太少：12/14 另寫 160 題沒發生過的事，錯了 5 題。12/23 多加一道檢查：要進前 3 的記憶，少見的詞、整句意思、時間和說話者，至少一種要跟問的事對得上，都沒有就移出，空位不補；同一個地點的另一件真事留著，標出哪裡對上、哪裡沒對上。換另外 160 題沒拿來調整過的題，前 3 出現沒標示的相似記憶從 <b class="num">5</b> 題變 <b class="num">2</b> 題，標準是 0，還沒到；有答案的 210 題都還看得到。</div>
     </div>
   </article>
   </div>
@@ -747,7 +750,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <tr><td>Hybrid Search（混合檢索）、Rerank（重排）</td><td>舊版：語意相似度、時間衰減、情緒共鳴一起算分再排序。2026-12-07 上線的新召回包：向量、全文、子塊合成候選池，cross-encoder 重排模型重排</td><td style="white-space:nowrap"><a href="#l5">正文第 5、6 層</a></td></tr>
           <tr><td>Chunking（切塊）、Parent-child</td><td>2026-12-07 上線：長回覆切子塊、多人逐字稿照輪次拆，用子塊比對、交出原本整筆</td><td style="white-space:nowrap"><a href="#l2">正文第 2 層</a></td></tr>
           <tr><td>Held-out set、Negative control（保留卷、負對照）</td><td>調參卷之外另留一份不參與調整的保留卷；另加沒有答案的題，量會不會塞進沾邊的記憶</td><td style="white-space:nowrap"><a href="#verify">正文：怎麼驗收</a></td></tr>
-          <tr><td>Relevance gating、Abstention（相關性門檻、拒答）</td><td>2026-12-07 上線：主線席要重排分數夠高或共有少見詞，時間和說話者欄位要跟題目合；都不過就空著，讓 agent 說不記得</td><td style="white-space:nowrap"><a href="#l8">正文第 8 層</a></td></tr>
+          <tr><td>Relevance gating、Abstention（相關性門檻、拒答）</td><td>2026-12-07 上線：主線席要重排分數夠高或共有少見詞，時間和說話者欄位要跟題目合；都不過就空著，讓 agent 說不記得。2026-12-23 再加一道：要跟問的那件事對得上才進前 3</td><td style="white-space:nowrap"><a href="#l8">正文第 8 層</a></td></tr>
           <tr><td>MMR（去重）</td><td>內容太像的記憶不刪、往後排，避免前幾名都是同一件事</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1 項</a></td></tr>
           <tr><td>Knowledge Graph（知識圖譜）</td><td>從對話抽出「誰—關係—什麼」三元組，存成 networkx 圖</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 1 項</a></td></tr>
           <tr><td>Context Engineering、Prompt Engineering</td><td>每一輪組上下文：身分、現況、記憶、對話線、長度上限、區塊順序</td><td style="white-space:nowrap"><a href="#a-details">附錄 6 C 第 2 項</a></td></tr>
@@ -919,6 +922,7 @@ details.ledger .tablewrap { max-height: 70vh; overflow: auto; }
           <tr><td class="when">2026-12-02</td><td>照業界 RAG 的分層逐層健檢記憶召回：最上游的病是記憶的單位和說話者欄位；定下記憶欄位規定。召回目標定在 95～99%，真實題數不夠就不判、不放寬標準。</td></tr>
           <tr><td class="when">2026-12-04～06</td><td>改用程式產生正解的乾淨卷；新召回包（子塊側表、bge-m3、混合檢索、重排模型、兩道相關性門檻）在測試環境驗完：保留卷召回 207／210（上一版設定）。</td></tr>
           <tr><td class="when">2026-12-07</td><td>新召回包上線，9 個 agent 同一套；上線前留還原快照，觀察期由程式每天判。問題總表的最新數字寫在<a href="devlog.html">開發日誌</a>。</td></tr>
+          <tr><td class="when">2026-12-17～26</td><td>記憶召回再上線四次更新：聽懂在問誰說過的話、歸檔信件讀得到內容、相似但不相干的記憶移出前 3、長訊息逐句找。都在觀察期。</td></tr>
           <tr><td class="when">2027 初</td><td>新模型伺服器到貨：核心不搬、只換嘴，兩把尺過了才切。</td></tr>
         </tbody>
       </table>
